@@ -1,0 +1,13 @@
+category,seller_late,orders,late_pct,ratio_vs_on_time_handover
+bed_bath_table,False,8351,6.25,1.0
+bed_bath_table,True,724,22.38,3.58
+computers_accessories,False,5816,4.44,1.0
+computers_accessories,True,663,23.98,5.4
+furniture_decor,False,5377,5.28,1.0
+furniture_decor,True,727,22.15,4.2
+health_beauty,False,7816,5.77,1.0
+health_beauty,True,762,25.85,4.48
+housewares,False,5113,3.97,1.0
+housewares,True,528,19.7,4.96
+sports_leisure,False,6951,5.75,1.0
+sports_leisure,True,511,18.2,3.17

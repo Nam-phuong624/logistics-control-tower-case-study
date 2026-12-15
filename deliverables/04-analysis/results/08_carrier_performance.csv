@@ -1,0 +1,19 @@
+carrier_id,carrier_name,region,delivered,late_pct,otd_pct,first_attempt_success_pct
+ALL,All carriers,ALL,97810,6.69,93.31,97.32
+C01,Alvorada Express,ALL,30031,6.15,93.85,97.61
+C02,Cruzeiro Log,ALL,34190,4.04,95.96,98.34
+C03,Boreal Entregas,ALL,7388,9.64,90.36,96.36
+C04,Delta Norte,ALL,9201,12.91,87.09,93.67
+C05,Estrela Central,ALL,17000,8.34,91.66,97.15
+C03,Boreal Entregas,Central-West,700,7.57,92.43,97.43
+C05,Estrela Central,Central-West,5007,6.29,93.71,97.0
+C03,Boreal Entregas,North,306,4.9,95.1,96.08
+C04,Delta Norte,North,1510,9.27,90.73,94.11
+C03,Boreal Entregas,Northeast,1438,7.16,92.84,95.97
+C04,Delta Norte,Northeast,7691,13.63,86.37,93.59
+C02,Cruzeiro Log,South,12731,5.13,94.87,98.37
+C03,Boreal Entregas,South,1286,12.6,87.4,95.02
+C01,Alvorada Express,Southeast,30031,6.15,93.85,97.61
+C02,Cruzeiro Log,Southeast,21459,3.39,96.61,98.33
+C03,Boreal Entregas,Southeast,3658,10.36,89.64,96.8
+C05,Estrela Central,Southeast,11993,9.2,90.8,97.21

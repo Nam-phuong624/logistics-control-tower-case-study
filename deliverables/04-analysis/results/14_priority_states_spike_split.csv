@@ -1,0 +1,15 @@
+group_name,month_type,delivered_orders,late_orders,late_pct,pct_of_group_late_orders
+ALL,non-spike months,39219,1824.0,4.65,44.73
+ALL,spike months,13558,2254.0,16.62,55.27
+ES,non-spike months,765,71.0,9.28,49.31
+ES,spike months,282,73.0,25.89,50.69
+North,non-spike months,640,45.0,7.03,42.06
+North,spike months,226,62.0,27.43,57.94
+Northeast,non-spike months,3430,335.0,9.77,49.7
+Northeast,spike months,1239,339.0,27.36,50.3
+RJ,non-spike months,4599,274.0,5.96,31.46
+RJ,spike months,1743,597.0,34.25,68.54
+SP,non-spike months,17726,694.0,3.92,59.47
+SP,spike months,5603,473.0,8.44,40.53
+Southeast excl. RJ,non-spike months,22924,900.0,3.93,53.35
+Southeast excl. RJ,spike months,7531,787.0,10.45,46.65

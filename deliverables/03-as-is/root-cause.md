@@ -1,7 +1,7 @@
 ---
 id: RCA-001
 title: Root Cause Analysis (As-Is)
-version: 1.1
+version: 1.3
 status: Draft
 author: Lead BA
 date: 2027-01-20
@@ -79,7 +79,7 @@ Có bốn pain point cùng Severity 6 (High): PP-01, PP-03, PP-05, PP-06. Chọn
 
 | Bước | Câu hỏi | Trả lời | Bằng chứng |
 |---|---|---|---|
-| Why 1 | Vì sao đơn có seller giao muộn trễ gấp khoảng 4 lần? | Hàng đến carrier muộn nên mất lợi thế thời gian so với ngày hứa | [DATA-REAL] 20.82% so với 5.38% (src: `signals/late_pct_by_seller_handover.csv`) |
+| Why 1 | Vì sao đơn có seller giao muộn trễ cao gấp 3.87 lần? | Hàng đến carrier muộn nên mất lợi thế thời gian so với ngày hứa | [DATA-REAL] 20.82% so với 5.38% (src: `signals/late_pct_by_seller_handover.csv`) |
 | Why 2 | Vì sao ngày hứa không hấp thụ được độ trễ này? | Ngày hứa tính từ lúc mua, không điều chỉnh theo hành vi seller | [DATA-REAL] ngày hứa trung vị 23.23 ngày nhưng đơn seller muộn vẫn trễ nhiều |
 | Why 3 | Vì sao Atlas không can thiệp sớm? | Không có tín hiệu "quá hạn bàn giao mà chưa có sự kiện nhận hàng" | [HYPOTHESIS] INT-08 Q4 |
 | Why 4 | Vì sao không có tín hiệu này? | Chưa theo dõi hạn bàn giao của seller như một mốc SLA | [HYPOTHESIS] INT-08 Q1 |
@@ -106,7 +106,7 @@ Impact và Effort chấm H/M/L (Impact: ảnh hưởng tới G-01..G-04; Effort:
 | ID | Root cause | Pain point | Impact | Effort | Ưu tiên | Kiểm chứng bằng dữ liệu | Trạng thái bằng chứng |
 |---|---|---|---|---|---|---|---|
 | RC-01 | Không có mô hình sự kiện chuẩn và một nơi duy nhất cho dòng thời gian của lô; không ai sở hữu | PP-01, PP-02, PP-03 | H | H | 2 | Chỉ kiểm nhất quán trên dữ liệu giả lập (Y-synth); cần dữ liệu thật của Atlas | Giả thuyết |
-| RC-02 | Không có quy tắc cờ rủi ro SLA dựa trên tiến độ so với ngày hứa (phát hiện sớm) | PP-01, PP-10, PP-04 | H | M | 1 | Có thể: trên dữ liệu thật tính tỷ lệ đơn trễ có thể cờ ở mốc pickup dựa vào thời gian approved → pickup và bang (T07) | Giả thuyết, kiểm được |
+| RC-02 | Không có quy tắc cờ rủi ro SLA dựa trên tiến độ so với ngày hứa (phát hiện sớm). **Cập nhật T07:** sáu quy tắc đơn giản chỉ dùng thông tin tại pickup không đạt G-03 (tốt nhất recall 15.55% ở precision 32.82%, hoặc recall 65.79% ở precision 14.32%; in-sample; src: `deliverables/04-analysis/results/11_early_warning_feasibility.csv`); giả thuyết chưa kiểm được trên Olist là cần tín hiệu trong vận chuyển, tức phụ thuộc RC-01 và RC-04 | PP-01, PP-10, PP-04 | H | H | 2 | Có thể: trên dữ liệu thật tính tỷ lệ đơn trễ có thể cờ ở mốc pickup dựa vào thời gian approved → pickup và bang (T07) | Giả thuyết, kiểm được |
 | RC-03 | Hạn bàn giao của seller không được giám sát; không có cảnh báo first-mile | PP-06 | H | L | 1 | Có: 20.82% so với 5.38% (src: `signals/late_pct_by_seller_handover.csv`); T07 kiểm soát theo bang và loại hàng | Triệu chứng và tương quan thật; nguyên nhân chưa chứng minh (mắt xích Why 3 đến 5 là giả thuyết) |
 | RC-04 | Tích hợp carrier không đồng nhất (API, CSV, email, nhập tay) | PP-03, PP-08 | H | H | 3 | Chỉ Y-synth (MANUAL 10.35%); cần khảo sát carrier thật (OQ-03) | Giả thuyết |
 | RC-05 | Kế hoạch năng lực theo vùng và đỉnh tải yếu; không thấy năng lực carrier vùng xa | PP-04, PP-05, PP-09 | H | H | 3 | Một phần: đỉnh tải khớp ở 2017-11 nhưng không khớp ở 2018-02..03 (xem Fishbone); không có dữ liệu năng lực carrier | Triệu chứng thật một phần; cơ chế chưa chứng minh |
@@ -115,7 +115,7 @@ Impact và Effort chấm H/M/L (Impact: ảnh hưởng tới G-01..G-04; Effort:
 | RC-08 | Chưa có chính sách thông báo khách (ngưỡng, kênh, căn cứ LGPD) và chủ sở hữu | PP-10 | M | M | 2 | Không: là quyết định chính sách (C-01, OQ-06) | Giả thuyết |
 | RC-09 | Thiếu kiểm tra chất lượng dấu thời gian tại điểm nhập (pickup trước approved); là vấn đề chất lượng dữ liệu, không phải thiếu KPI | PP-12 | L | L | 3 | Có: 1.40% đơn (src: `metrics/real_pickup_before_approved.csv`); T07 đo theo tháng và bang | Triệu chứng thật; nguyên nhân (nhập tay hay đồng bộ) chưa chứng minh |
 
-**Đọc bảng:** RC-03 và RC-02 có tác động cao với công sức thấp đến trung bình nên là ứng viên ưu tiên cho T08. Chỉ RC-03 có triệu chứng thật trên dữ liệu public (tương quan, chưa nhân quả); RC-02 vẫn là giả thuyết nhưng **kiểm được** bằng dữ liệu thật ở T07 (AQ-10). Cột "Ưu tiên" là hạng nhóm (1 = làm trước, 3 = làm sau) chứ không phải thứ tự xếp hạng; trong cùng nhóm, thứ tự đề xuất là RC-03, RC-02 (nhóm 1) và RC-06, RC-07, RC-08 (nhóm 2). RC-01 và RC-04 là nền tảng nhưng tốn công, nên phù hợp với phương án mua lớp tích hợp (BC-001 phương án C). Không có root cause nào khẳng định "do carrier" vì dữ liệu thật không có carrier; kết luận về carrier chỉ là giả thuyết cho tới khi có dữ liệu Atlas.
+**Đọc bảng:** RC-03 có tác động cao với công sức thấp nên là ứng viên ưu tiên số một cho T08 (triệu chứng thật, tương quan chưa nhân quả). RC-02 ban đầu được xếp nhóm 1, nhưng T07 (AQ-10) cho thấy cờ chỉ dùng thông tin tại pickup không đủ, nên Effort tăng lên H, ưu tiên xuống nhóm 2 và phụ thuộc RC-01, RC-04. Cột "Ưu tiên" là hạng nhóm (1 = làm trước, 3 = làm sau) chứ không phải thứ tự xếp hạng; trong nhóm 2 thứ tự đề xuất là RC-06, RC-02, RC-07, RC-08.
 
 ## Mapping tới pain point
 

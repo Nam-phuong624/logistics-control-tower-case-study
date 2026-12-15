@@ -1,0 +1,13 @@
+region,seller_late,orders,late_pct,ratio_vs_on_time_handover
+ALL,False,87758,5.38,1.0
+ALL,True,8711,20.82,3.87
+Central-West,False,5176,5.27,1.0
+Central-West,True,448,20.98,3.98
+North,False,1654,7.56,1.0
+North,True,142,20.42,2.7
+Northeast,False,8213,11.52,1.0
+Northeast,True,831,24.55,2.13
+South,False,12600,4.86,1.0
+South,True,1213,16.74,3.44
+Southeast,False,60115,4.6,1.0
+Southeast,True,6077,21.13,4.59

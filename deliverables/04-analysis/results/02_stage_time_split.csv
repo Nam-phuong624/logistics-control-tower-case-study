@@ -1,0 +1,10 @@
+leg,group_name,n,median_days,p90_days,mean_days,pct_of_total_mean_lead_time
+approved→carrier pickup,all,95105,1.85,6.02,2.85,22.62
+approved→carrier pickup,late,6509,3.07,13.99,5.57,16.42
+approved→carrier pickup,on_time,88596,1.79,5.75,2.65,24.02
+pickup→customer,all,95105,7.11,18.95,9.36,74.2
+pickup→customer,late,6509,26.2,44.75,27.87,82.11
+pickup→customer,on_time,88596,6.96,15.28,8.0,72.41
+purchase→approved,all,95105,0.01,1.39,0.4,3.19
+purchase→approved,late,6509,0.02,1.57,0.5,1.48
+purchase→approved,on_time,88596,0.01,1.37,0.39,3.57

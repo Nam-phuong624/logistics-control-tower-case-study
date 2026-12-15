@@ -1,7 +1,7 @@
 ---
 id: ELS-001
 title: Elicitation Summary
-version: 1.1
+version: 1.3
 status: Draft
 author: Lead BA
 date: 2027-01-14
@@ -13,7 +13,7 @@ related: [STK-001, ELP-001, PER-001, CHARTER-001, BC-001, SDS-001]
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | ELS-001 |
-| Phiên bản | 1.1 |
+| Phiên bản | 1.3 (cập nhật bằng chứng sau T07, xem mục Data Validation Update) |
 | Ngày (in-world) | 2027-01-14 (tổng hợp sơ bộ) |
 | Phạm vi | Chỉ gồm 8 phỏng vấn INT-01..INT-08. **Chưa gồm** job shadowing (2027-01-18), khảo sát và workshop exception; sẽ có bản tổng hợp lần 2 theo ELP-001 |
 | Upstream | STK-001, ELP-001, PER-001, CHARTER-001, BC-001, SDS-001 |
@@ -72,6 +72,20 @@ Confidence: H = nhiều nguồn độc lập và có số liệu; M = một đ�
 | OQ-06 | Căn cứ pháp lý LGPD cho thông báo chủ động? | Pháp lý, SH-07 IT | T09 (NFR), T10 |
 | OQ-07 | Số liệu ticket thật (thời gian xử lý, kênh) để thay giả định? | SH-05 CS | T07, T11 |
 | OQ-08 | Vận tải có là A cho thẩm quyền đổi carrier giữa chặng (RACI-001) không? | SH-02 Vận tải, SH-03 Hub Ops | T09 |
+
+## Data Validation Update (T07)
+
+Cập nhật sau khi chạy `deliverables/04-analysis/analysis-report.md` (AR-001). Chỉ các phát hiện Y-real được kiểm trên dữ liệu thật.
+
+| ID | Kết quả | Hiệu chỉnh |
+|---|---|---|
+| F-02 | Xác nhận, **hiệu chỉnh** | Có ba tháng spike: 2017-11 (12.40%), 2018-02 (14.13%), 2018-03 (18.96%) (src: `deliverables/04-analysis/results/01_otd_by_month.csv`) |
+| F-03 | Xác nhận về tỷ lệ; **hiệu chỉnh** | Northeast 14.44% vừa thường trực (9.77% ngoài tháng spike) vừa chịu spike; RJ có 871 đơn trễ (21.36%, nhiều hơn Northeast 674) nhưng 68.54% đơn trễ của RJ rơi vào hai tháng spike, ngoài spike chỉ 5.96% (src: `results/12_late_volume_by_region.csv`, `results/14_priority_states_spike_split.csv`) |
+| F-13 | Xác nhận ở trung vị, **hiệu chỉnh** | Đệm không đồng đều: p90 thực tế Northeast 33.11 ngày so với ngày hứa trung vị 30.19 ngày, trễ theo D-006 là 12.72% (toàn bộ đơn 2016 đến 2018) (src: `results/05_promise_buffer.csv`); ủng hộ DS-1 |
+| F-14 | **Hiệu chỉnh** | Chỉ 2017-11 trùng tháng sản lượng cao nhất (7,288 đơn); 2018-02..03 có 6,555 và 7,003 đơn nên không khớp đỉnh tải |
+| F-16 | Xác nhận; loại trừ nhiễu vùng và category | Tỷ số trễ 3.87 lần gộp (20.82% vs 5.38%); theo vùng từ 2.13 lần (Northeast) đến 4.59 lần (Southeast); theo category 3.17 đến 5.40 lần; hẹp lại ở Northeast và North; vẫn là tương quan (src: `results/07_seller_handover_vs_late.csv`, `results/15_seller_handover_by_category.csv`); DS-3 một phần |
+
+Các phát hiện Y-synth (F-04, F-05, F-08, F-09, F-10) chỉ nhất quán với thiết kế và không được nâng thành bằng chứng.
 
 ## Dissent Log
 

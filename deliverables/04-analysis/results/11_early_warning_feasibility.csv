@@ -1,0 +1,7 @@
+rule,orders,late_orders,flagged,true_positive,recall_pct,precision_pct,flagged_pct,base_late_pct
+R1 seller_late,52777,4078.0,4502.0,1010.0,24.77,22.43,8.53,7.73
+R2 days_left < state p50 transit,52777,4078.0,1932.0,634.0,15.55,32.82,3.66,7.73
+R3 days_left < state p75 transit,52777,4078.0,5163.0,1096.0,26.88,21.23,9.78,7.73
+R4 days_left < state p90 transit,52777,4078.0,18733.0,2683.0,65.79,14.32,35.49,7.73
+R5 seller_late OR days_left < p50,52777,4078.0,5692.0,1159.0,28.42,20.36,10.79,7.73
+R6 seller_late OR days_left < p75,52777,4078.0,8316.0,1455.0,35.68,17.5,15.76,7.73

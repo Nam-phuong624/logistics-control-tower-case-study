@@ -1,0 +1,4 @@
+group,delivered_orders,late_pct,reference_southeast_late_pct,target_late_pct_after_closing_2_3_of_gap,avoidable_late_orders_2_3_rule
+Northeast,4669,14.44,6.95,9.45,233
+RJ,6342,13.73,6.95,9.21,287
+ES,1047,13.75,6.95,9.22,47

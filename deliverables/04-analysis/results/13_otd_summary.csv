@@ -1,0 +1,6 @@
+scope,delivered_orders,late_orders,late_pct,otd_pct
+window 2018-01..08,52777.0,4078.0,7.73,92.27
+window spike months,13558.0,2254.0,16.62,83.38
+window non-spike months,39219.0,1824.0,4.65,95.35
+all 2017-01..2018-08,96203.0,6531.0,6.79,93.21
+all non-spike months,75357.0,3373.0,4.48,95.52

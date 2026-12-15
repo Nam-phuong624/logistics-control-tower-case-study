@@ -1,0 +1,9 @@
+source,metric,value
+REAL,pct_pickup_before_approved (delivered orders),1.4
+REAL,late_pct_day_level_all_delivered_orders (D-006),6.77
+REAL,delivered_orders_with_carrier_and_customer_dates,96469.0
+SIMULATED,wismo_tickets_total,5755.0
+SIMULATED,distinct_orders_in_syn_shipment,97650.0
+SIMULATED,wismo_per_100_orders_all_statuses (signals 5.89),5.89
+SIMULATED,wismo_tickets_on_orders_without_delivered_shipment,476.0
+SIMULATED,wismo_tickets_unresolved,2.0
