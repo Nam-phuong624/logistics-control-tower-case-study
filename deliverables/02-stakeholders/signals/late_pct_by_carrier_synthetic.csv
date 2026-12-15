@@ -1,0 +1,6 @@
+carrier_id,carrier_name,delivered,late_pct
+C01,Alvorada Express,30031,6.15
+C02,Cruzeiro Log,34190,4.04
+C03,Boreal Entregas,7388,9.64
+C04,Delta Norte,9201,12.91
+C05,Estrela Central,17000,8.34
