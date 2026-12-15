@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SCR-07 SLA and alert rule configuration, status mapping (wireframe)</title><style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#e9e9e9;color:#333;font-size:13px}
+.frame{max-width:1180px;margin:12px auto;background:#fff;border:1px solid #999}
+.top{background:#555;color:#fff;padding:8px 14px;display:flex;justify-content:space-between}
+.nav{background:#ccc;padding:6px 14px;font-size:12px}.nav span{margin-right:14px;color:#444}.nav b{color:#000}
+.main{padding:14px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tile{border:1px solid #999;background:#f3f3f3;padding:10px 12px;min-width:170px;flex:1}.tile .n{font-size:24px;font-weight:bold}
+.tile small{color:#666}.bad{background:#ddd;border-color:#555}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{border:1px solid #aaa;padding:5px 7px;text-align:left}
+th{background:#ddd}.pill{border:1px solid #666;padding:1px 6px;border-radius:9px;font-size:11px;background:#eee}
+.p1{background:#999;color:#fff}.p2{background:#bbb}.p3{background:#e5e5e5}
+.btn{display:inline-block;border:1px solid #444;background:#ddd;padding:5px 12px;margin-right:6px}
+.btn.pri{background:#555;color:#fff}.box{border:1px dashed #888;padding:10px;margin-bottom:12px;background:#fafafa}
+.input{display:inline-block;border:1px solid #888;background:#fff;min-width:160px;padding:4px 6px;color:#777}
+.bar{display:inline-block;background:#777;height:12px;vertical-align:middle}.bar2{display:inline-block;background:#ccc;height:12px;vertical-align:middle}
+.ann{border-top:3px solid #555;background:#f7f7e0;padding:10px 14px;font-size:12px}.ann h4{margin:0 0 6px}
+.ann ul{margin:4px 0 0 18px;padding:0}.lbl{color:#555;font-size:11px;display:block;margin-bottom:2px}
+.timeline{border-left:3px solid #777;margin-left:8px;padding-left:12px}.timeline div{margin-bottom:8px}
+.mobile{max-width:380px}.warn{border:1px solid #555;background:#ddd;padding:6px 10px;margin-bottom:10px}
+.two{display:flex;gap:12px}.two>div{flex:1}
+</style></head>
+<body><div class="frame">
+<div class="top"><span>Atlas Control Tower (WIREFRAME, low-fidelity)</span><span>SCR-07</span></div>
+<div class="nav"><span>Overview</span><span>Shipments</span><span>Exceptions</span><span>Seller list</span><span>Lanes</span><span>Carriers</span><span>Notifications</span><span><b>Admin</b></span></div>
+<div class="main"><h3>SLA and alert rule configuration, status mapping</h3>
+<div class="box"><b>Tab: Rule parameters</b> | Status mapping | History</div>
+<table><tr><th>Rule</th><th>Parameter</th><th>Current</th><th>Range</th><th>Source</th><th>Effective from</th></tr><tr><td>BRL-003 NO_SCAN</td><td>Hours after PICKED_UP</td><td>72</td><td>12 to 336</td><td>p95 of stage gap (SIMULATED)</td><td>2027-03-29</td></tr><tr><td>BRL-003 NO_SCAN</td><td>Hours after HUB_IN</td><td>60</td><td>12 to 336</td><td>p95 of stage gap (SIMULATED)</td><td>2027-03-29</td></tr><tr><td>BRL-006 Escalation</td><td>P1 due (working hours)</td><td>4</td><td>1 to 24</td><td>assumption D-044</td><td>2027-03-29</td></tr><tr><td>BRL-009 Notification</td><td>Max per shipment</td><td>2</td><td>1 to 4</td><td>assumption D-044</td><td>2027-03-29</td></tr><tr><td>BRL-011 Ceiling</td><td>Late-rate ceiling</td><td>8.0 %</td><td>1 to 20</td><td>G-01</td><td>2027-03-29</td></tr></table>
+<div class="two"><div class="box"><b>Edit parameter</b><br><span class="lbl">New value</span><span class="input">60</span><br><span class="lbl">Reason (required)</span><span class="input">tune after pilot</span><br>
+<span class="btn">Simulate on last 30 days</span><span class="btn pri">Submit for approval</span></div>
+<div class="box"><b>Simulation result (example)</b><br>Exceptions that would change: +14 NO_SCAN in 30 days<br>Approver: Head of Transportation</div></div>
+<div class="box"><b>Status mapping queue</b> (US-005): 2 unmapped carrier codes waiting. <table><tr><th>Carrier</th><th>Code</th><th>Seen</th><th>Map to</th></tr><tr><td>C04</td><td>ENTRADA_FILIAL</td><td>7</td><td>(select event type)</td></tr><tr><td>C03</td><td>RETIDO</td><td>2</td><td>(select event type)</td></tr></table></div></div>
+<div class="ann"><h4>Annotation SCR-07</h4>
+<div><b>SCR-ID:</b> SCR-07 &nbsp; <b>Persona:</b> System Administrator, Head of Transportation (approver) &nbsp; <b>Related:</b> US-005, US-032</div>
+<div><b>Behaviour notes:</b><ul><li>Out-of-range values are rejected with the permitted range (MSG-07).</li><li>Changes to thresholds or due times need approval and write the old and new value to the audit log (FR-036, NFR-009).</li><li>The status mapping tab lists carrier codes without a mapping and notifies the Administrator within 15 minutes (US-005 AC-2).</li></ul></div>
+<div style="margin-top:6px;color:#666">Values read from data/samples (2016 to 2018, SIMULATED synthetic layer) and deliverables/04-analysis/results (real Olist aggregates). Values marked "(example)" or ids starting S-EX are illustrative values written by the BA, not read from any file. It is not live operations data. <a href="index.html">Back to index</a></div>
+</div></div></body></html>

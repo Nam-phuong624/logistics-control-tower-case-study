@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SCR-10 Lane report: rate, count, spike split (wireframe)</title><style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#e9e9e9;color:#333;font-size:13px}
+.frame{max-width:1180px;margin:12px auto;background:#fff;border:1px solid #999}
+.top{background:#555;color:#fff;padding:8px 14px;display:flex;justify-content:space-between}
+.nav{background:#ccc;padding:6px 14px;font-size:12px}.nav span{margin-right:14px;color:#444}.nav b{color:#000}
+.main{padding:14px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tile{border:1px solid #999;background:#f3f3f3;padding:10px 12px;min-width:170px;flex:1}.tile .n{font-size:24px;font-weight:bold}
+.tile small{color:#666}.bad{background:#ddd;border-color:#555}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{border:1px solid #aaa;padding:5px 7px;text-align:left}
+th{background:#ddd}.pill{border:1px solid #666;padding:1px 6px;border-radius:9px;font-size:11px;background:#eee}
+.p1{background:#999;color:#fff}.p2{background:#bbb}.p3{background:#e5e5e5}
+.btn{display:inline-block;border:1px solid #444;background:#ddd;padding:5px 12px;margin-right:6px}
+.btn.pri{background:#555;color:#fff}.box{border:1px dashed #888;padding:10px;margin-bottom:12px;background:#fafafa}
+.input{display:inline-block;border:1px solid #888;background:#fff;min-width:160px;padding:4px 6px;color:#777}
+.bar{display:inline-block;background:#777;height:12px;vertical-align:middle}.bar2{display:inline-block;background:#ccc;height:12px;vertical-align:middle}
+.ann{border-top:3px solid #555;background:#f7f7e0;padding:10px 14px;font-size:12px}.ann h4{margin:0 0 6px}
+.ann ul{margin:4px 0 0 18px;padding:0}.lbl{color:#555;font-size:11px;display:block;margin-bottom:2px}
+.timeline{border-left:3px solid #777;margin-left:8px;padding-left:12px}.timeline div{margin-bottom:8px}
+.mobile{max-width:380px}.warn{border:1px solid #555;background:#ddd;padding:6px 10px;margin-bottom:10px}
+.two{display:flex;gap:12px}.two>div{flex:1}
+</style></head>
+<body><div class="frame">
+<div class="top"><span>Atlas Control Tower (WIREFRAME, low-fidelity)</span><span>SCR-10</span></div>
+<div class="nav"><span>Overview</span><span>Shipments</span><span>Exceptions</span><span>Seller list</span><span><b>Lanes</b></span><span>Carriers</span><span>Notifications</span><span>Admin</span></div>
+<div class="main"><h3>Lane report: rate, count, spike split</h3>
+<div class="box"><span class="lbl">Period</span><span class="input">2018-01 to 2018-08</span> <span class="btn pri">Apply</span></div>
+<span class="lbl">Late rate and late order count by state (real, src: 12_late_volume_by_region.csv). Both are shown so a high rate on a small lane is not mistaken for a large problem.</span>
+<table><tr><th>State</th><th>Delivered</th><th>Late orders</th><th>Late rate</th></tr><tr><td>SP</td><td>23,329</td><td>1,167</td><td>5.00%</td></tr><tr><td>RJ</td><td>6,342</td><td>871</td><td>13.73%</td></tr><tr><td>MG</td><td>6,079</td><td>376</td><td>6.19%</td></tr><tr><td>BA</td><td>1,726</td><td>243</td><td>14.08%</td></tr><tr><td>MA</td><td>346</td><td>69</td><td>19.94%</td></tr><tr><td>CE</td><td>633</td><td>121</td><td>19.12%</td></tr><tr><td>PA</td><td>453</td><td>75</td><td>16.56%</td></tr></table>
+<span class="lbl">Spike and non-spike split (real, src: 14_priority_states_spike_split.csv)</span>
+<table><tr><th>group_name</th><th>month_type</th><th>delivered_orders</th><th>late_orders</th><th>late_pct</th><th>pct_of_group_late_orders</th></tr><tr><td>ALL</td><td>non-spike months</td><td>39219</td><td>1824.0</td><td>4.65</td><td>44.73</td></tr><tr><td>ALL</td><td>spike months</td><td>13558</td><td>2254.0</td><td>16.62</td><td>55.27</td></tr><tr><td>ES</td><td>non-spike months</td><td>765</td><td>71.0</td><td>9.28</td><td>49.31</td></tr><tr><td>ES</td><td>spike months</td><td>282</td><td>73.0</td><td>25.89</td><td>50.69</td></tr><tr><td>North</td><td>non-spike months</td><td>640</td><td>45.0</td><td>7.03</td><td>42.06</td></tr></table>
+<div class="box">States with fewer than 30 orders in the period show 'insufficient sample'.</div></div>
+<div class="ann"><h4>Annotation SCR-10</h4>
+<div><b>SCR-ID:</b> SCR-10 &nbsp; <b>Persona:</b> Head of Transportation (Fernanda), COO (Ricardo) &nbsp; <b>Related:</b> US-029, US-030</div>
+<div><b>Behaviour notes:</b><ul><li>Shows late rate, number of late orders, and late rates inside and outside spike months for each state (BRL-011).</li><li>The promised-date gap report (US-030, Could) is a second tab; there is no function to change a promised date (BRL-020).</li></ul></div>
+<div style="margin-top:6px;color:#666">Values read from data/samples (2016 to 2018, SIMULATED synthetic layer) and deliverables/04-analysis/results (real Olist aggregates). Values marked "(example)" or ids starting S-EX are illustrative values written by the BA, not read from any file. It is not live operations data. <a href="index.html">Back to index</a></div>
+</div></div></body></html>

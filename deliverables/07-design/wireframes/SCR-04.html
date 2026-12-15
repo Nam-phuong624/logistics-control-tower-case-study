@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SCR-04 Exception queue (wireframe)</title><style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#e9e9e9;color:#333;font-size:13px}
+.frame{max-width:1180px;margin:12px auto;background:#fff;border:1px solid #999}
+.top{background:#555;color:#fff;padding:8px 14px;display:flex;justify-content:space-between}
+.nav{background:#ccc;padding:6px 14px;font-size:12px}.nav span{margin-right:14px;color:#444}.nav b{color:#000}
+.main{padding:14px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tile{border:1px solid #999;background:#f3f3f3;padding:10px 12px;min-width:170px;flex:1}.tile .n{font-size:24px;font-weight:bold}
+.tile small{color:#666}.bad{background:#ddd;border-color:#555}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{border:1px solid #aaa;padding:5px 7px;text-align:left}
+th{background:#ddd}.pill{border:1px solid #666;padding:1px 6px;border-radius:9px;font-size:11px;background:#eee}
+.p1{background:#999;color:#fff}.p2{background:#bbb}.p3{background:#e5e5e5}
+.btn{display:inline-block;border:1px solid #444;background:#ddd;padding:5px 12px;margin-right:6px}
+.btn.pri{background:#555;color:#fff}.box{border:1px dashed #888;padding:10px;margin-bottom:12px;background:#fafafa}
+.input{display:inline-block;border:1px solid #888;background:#fff;min-width:160px;padding:4px 6px;color:#777}
+.bar{display:inline-block;background:#777;height:12px;vertical-align:middle}.bar2{display:inline-block;background:#ccc;height:12px;vertical-align:middle}
+.ann{border-top:3px solid #555;background:#f7f7e0;padding:10px 14px;font-size:12px}.ann h4{margin:0 0 6px}
+.ann ul{margin:4px 0 0 18px;padding:0}.lbl{color:#555;font-size:11px;display:block;margin-bottom:2px}
+.timeline{border-left:3px solid #777;margin-left:8px;padding-left:12px}.timeline div{margin-bottom:8px}
+.mobile{max-width:380px}.warn{border:1px solid #555;background:#ddd;padding:6px 10px;margin-bottom:10px}
+.two{display:flex;gap:12px}.two>div{flex:1}
+</style></head>
+<body><div class="frame">
+<div class="top"><span>Atlas Control Tower (WIREFRAME, low-fidelity)</span><span>SCR-04</span></div>
+<div class="nav"><span>Overview</span><span>Shipments</span><span><b>Exceptions</b></span><span>Seller list</span><span>Lanes</span><span>Carriers</span><span>Notifications</span><span>Admin</span></div>
+<div class="main"><h3>Exception queue</h3>
+<div class="box"><span class="lbl">Filters</span><span class="input">Hub: all</span> <span class="input">Carrier: all</span> <span class="input">Region: all</span> <span class="input">Owner: any</span> <span class="input">Unassigned only</span></div>
+<table><tr><th>Exception</th><th>Shipment</th><th>Type</th><th>Priority</th><th>Owner</th><th>Due in (working hours)</th><th>Escalation level</th><th>Detection lag</th></tr><tr><td><a href="SCR-05.html">X0005151</a></td><td>S0068894</td><td>ADDRESS_ISSUE</td><td><span class="pill p3">P3</span></td><td>Gabriel</td><td>overdue 3h</td><td>1 (to Hub Ops Manager)</td><td>40.06 h</td></tr><tr><td><a href="SCR-05.html">X0002632</a></td><td>S0034589</td><td>CAPACITY_DELAY</td><td><span class="pill p3">P3</span></td><td>unassigned</td><td>1h</td><td>0</td><td>21.68 h</td></tr><tr><td><a href="SCR-05.html">X0005152</a></td><td>S0068894</td><td>CAPACITY_DELAY</td><td><span class="pill p3">P3</span></td><td>unassigned</td><td>5h</td><td>0</td><td>4.07 h</td></tr><tr><td><a href="SCR-05.html">X0001440</a></td><td>S0019053</td><td>DAMAGED</td><td><span class="pill p2">P2</span></td><td>unassigned</td><td>9h</td><td>0</td><td>14.84 h</td></tr><tr><td><a href="SCR-05.html">X0006282</a></td><td>S0084002</td><td>DAMAGED</td><td><span class="pill p2">P2</span></td><td>unassigned</td><td>20h</td><td>0</td><td>19.66 h</td></tr><tr><td><a href="SCR-05.html">X0000367</a></td><td>S0004841</td><td>LOST</td><td><span class="pill p1">P1</span></td><td>Gabriel</td><td>30h</td><td>0</td><td>4.0 h</td></tr><tr><td><a href="SCR-05.html">X0000864</a></td><td>S0011871</td><td>LOST</td><td><span class="pill p1">P1</span></td><td>unassigned</td><td>12h</td><td>0</td><td>43.21 h</td></tr><tr><td><a href="SCR-05.html">X0000954</a></td><td>S0012835</td><td>LOST</td><td><span class="pill p1">P1</span></td><td>unassigned</td><td>40h</td><td>0</td><td>68.27 h</td></tr><tr><td><a href="SCR-05.html">X0002181</a></td><td>S0028584</td><td>LOST</td><td><span class="pill p1">P1</span></td><td>Gabriel</td><td>2h</td><td>0</td><td>5.38 h</td></tr><tr><td><a href="SCR-05.html">X0002201</a></td><td>S0028804</td><td>LOST</td><td><span class="pill p1">P1</span></td><td>Gabriel</td><td>26h</td><td>0</td><td>22.97 h</td></tr></table>
+<div class="warn">First row is overdue: escalated to level 1 (MSG-06). Owner, due and escalation values are illustrative; id, type and detection lag are read from data/samples.</div>
+<span class="lbl">Ranked by priority, then nearest due time (BRL-005, BRL-006). Overdue rows show the escalation level.</span></div>
+<div class="ann"><h4>Annotation SCR-04</h4>
+<div><b>SCR-ID:</b> SCR-04 &nbsp; <b>Persona:</b> Operator (Gabriel), Hub Ops Manager (Paulo) &nbsp; <b>Related:</b> US-014, US-015, US-016, US-017</div>
+<div><b>Behaviour notes:</b><ul><li>Open exceptions ranked P1 then P2 then P3, then by nearest due time; due time counts working hours only (BRL-013).</li><li>NO_SCAN exceptions are created automatically when a stage threshold is exceeded (BRL-003, US-016).</li><li>Overdue exceptions show escalation level 1 or 2 and the recipient (BRL-006, US-017).</li></ul></div>
+<div style="margin-top:6px;color:#666">Values read from data/samples (2016 to 2018, SIMULATED synthetic layer) and deliverables/04-analysis/results (real Olist aggregates). Values marked "(example)" or ids starting S-EX are illustrative values written by the BA, not read from any file. It is not live operations data. <a href="index.html">Back to index</a></div>
+</div></div></body></html>

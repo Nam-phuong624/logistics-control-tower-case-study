@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SCR-06 Carrier scorecard (wireframe)</title><style>
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#e9e9e9;color:#333;font-size:13px}
+.frame{max-width:1180px;margin:12px auto;background:#fff;border:1px solid #999}
+.top{background:#555;color:#fff;padding:8px 14px;display:flex;justify-content:space-between}
+.nav{background:#ccc;padding:6px 14px;font-size:12px}.nav span{margin-right:14px;color:#444}.nav b{color:#000}
+.main{padding:14px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tile{border:1px solid #999;background:#f3f3f3;padding:10px 12px;min-width:170px;flex:1}.tile .n{font-size:24px;font-weight:bold}
+.tile small{color:#666}.bad{background:#ddd;border-color:#555}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}th,td{border:1px solid #aaa;padding:5px 7px;text-align:left}
+th{background:#ddd}.pill{border:1px solid #666;padding:1px 6px;border-radius:9px;font-size:11px;background:#eee}
+.p1{background:#999;color:#fff}.p2{background:#bbb}.p3{background:#e5e5e5}
+.btn{display:inline-block;border:1px solid #444;background:#ddd;padding:5px 12px;margin-right:6px}
+.btn.pri{background:#555;color:#fff}.box{border:1px dashed #888;padding:10px;margin-bottom:12px;background:#fafafa}
+.input{display:inline-block;border:1px solid #888;background:#fff;min-width:160px;padding:4px 6px;color:#777}
+.bar{display:inline-block;background:#777;height:12px;vertical-align:middle}.bar2{display:inline-block;background:#ccc;height:12px;vertical-align:middle}
+.ann{border-top:3px solid #555;background:#f7f7e0;padding:10px 14px;font-size:12px}.ann h4{margin:0 0 6px}
+.ann ul{margin:4px 0 0 18px;padding:0}.lbl{color:#555;font-size:11px;display:block;margin-bottom:2px}
+.timeline{border-left:3px solid #777;margin-left:8px;padding-left:12px}.timeline div{margin-bottom:8px}
+.mobile{max-width:380px}.warn{border:1px solid #555;background:#ddd;padding:6px 10px;margin-bottom:10px}
+.two{display:flex;gap:12px}.two>div{flex:1}
+</style></head>
+<body><div class="frame">
+<div class="top"><span>Atlas Control Tower (WIREFRAME, low-fidelity)</span><span>SCR-06</span></div>
+<div class="nav"><span>Overview</span><span>Shipments</span><span>Exceptions</span><span>Seller list</span><span>Lanes</span><span><b>Carriers</b></span><span>Notifications</span><span>Admin</span></div>
+<div class="main"><h3>Carrier scorecard</h3>
+<div class="warn">SIMULATED carriers and results. Compare carriers only within the same region or state, with the shipment count (BRL-014).</div>
+<span class="lbl">All regions (src: 08_carrier_performance.csv, SIMULATED)</span><table><tr><th>Carrier</th><th>Shipments</th><th>OTD</th><th>Late</th><th>First-attempt success</th></tr><tr><td>Alvorada Express (C01)</td><td>30,031</td><td>93.85%</td><td>6.15%</td><td>97.61%</td></tr><tr><td>Cruzeiro Log (C02)</td><td>34,190</td><td>95.96%</td><td>4.04%</td><td>98.34%</td></tr><tr><td>Boreal Entregas (C03)</td><td>7,388</td><td>90.36%</td><td>9.64%</td><td>96.36%</td></tr><tr><td>Delta Norte (C04)</td><td>9,201</td><td>87.09%</td><td>12.91%</td><td>93.67%</td></tr><tr><td>Estrela Central (C05)</td><td>17,000</td><td>91.66%</td><td>8.34%</td><td>97.15%</td></tr></table>
+<span class="lbl">Northeast only (cells under 30 shipments are not ranked)</span><table><tr><th>Carrier</th><th>Shipments</th><th>Late rate</th></tr><tr><td>Boreal Entregas (C03)</td><td>1,438</td><td>7.16%</td></tr><tr><td>Delta Norte (C04)</td><td>7,691</td><td>13.63%</td></tr></table>
+<div class="box"><span class="btn pri">Send warning with evidence</span><span class="btn">Open carrier responses</span> A penalty can only be recorded after Finance approval (BRL-015).</div></div>
+<div class="ann"><h4>Annotation SCR-06</h4>
+<div><b>SCR-ID:</b> SCR-06 &nbsp; <b>Persona:</b> Carrier Relationship Manager (Renata) &nbsp; <b>Related:</b> US-025, US-026, US-027</div>
+<div><b>Behaviour notes:</b><ul><li>Cells with fewer than 30 shipments show &#x27;insufficient sample&#x27; and are not ranked (BRL-014).</li><li>Warning gives the carrier 5 working days to respond, then &#x27;no response&#x27; is recorded (BRL-015).</li><li>Carrier users see only their own scorecard and shipments (NFR-007).</li></ul></div>
+<div style="margin-top:6px;color:#666">Values read from data/samples (2016 to 2018, SIMULATED synthetic layer) and deliverables/04-analysis/results (real Olist aggregates). Values marked "(example)" or ids starting S-EX are illustrative values written by the BA, not read from any file. It is not live operations data. <a href="index.html">Back to index</a></div>
+</div></div></body></html>
