@@ -1,7 +1,7 @@
 ---
 id: BRL-DOC-001
 title: Business Rules Catalogue
-version: 1.0
+version: 1.1
 status: Draft
 author: Lead BA
 date: 2027-02-08
@@ -22,7 +22,7 @@ Loại: **computation** (công thức), **constraint** (ràng buộc bắt buộ
 |---|---|---|---|---|---|
 | BRL-001 | Một đơn đã giao là **trễ** khi ngày giao thực tế (cấp ngày, theo múi giờ BRL-012) lớn hơn ngày giao dự kiến (cấp ngày). Không so sánh ở mức giờ. | computation | Mức so sánh: ngày | D-006 (thật; Y-real) | BR-020, BR-006, BR-018 |
 | BRL-002 | **Trạng thái SLA** của lô chưa giao: **LATE** khi ngày hiện tại lớn hơn ngày giao dự kiến; **AT_RISK** khi chưa LATE và (a) số ngày còn lại tới ngày giao dự kiến nhỏ hơn R(vùng đích, sự kiện gần nhất) hoặc (b) có exception NO_SCAN (BRL-003) đang mở, hoặc có exception loại bất kỳ đã quá hạn xử lý (BRL-006); còn lại **ON_TRACK**. **Cờ seller muộn (BRL-010) không tự gây AT_RISK**: precision của nó chỉ 22.43% (nhiễu), nên chỉ hiển thị riêng. Lô đã giao có trạng thái theo BRL-001. | inference | R(vùng, sự kiện) là số ngày p90 còn lại tới khi giao. **Giá trị khởi điểm cho sự kiện PICKED_UP: 18.95 ngày** (p90 pickup đến khách, toàn bộ). Các sự kiện khác và từng vùng: hiệu chỉnh ở T14, T15; tín hiệu trong vận chuyển là **giả thuyết** | AR-001 (thật; Finding 8); đo recall, precision song song | BR-007, BR-009 |
-| BRL-003 | Lô đang vận chuyển mà **không có sự kiện mới trong N giờ** kể từ sự kiện trước thì tạo **exception NO_SCAN**. N tính theo **giờ lịch** (không theo giờ làm việc, vì carrier vận hành liên tục) và phụ thuộc loại sự kiện trước (xem bảng bên dưới). | inference | N theo giai đoạn, giá trị khởi điểm = p95 khoảng cách làm tròn lên 12 giờ (*giả định*) | `deliverables/06-requirements/params/gap_by_stage.csv` (SIMULATED) | BR-009, BR-002 |
+| BRL-003 | Lô đang vận chuyển mà **không có sự kiện mới trong N giờ** kể từ sự kiện trước thì tạo **exception NO_SCAN**: exception được tạo khi khoảng cách **lớn hơn N giờ** (đúng bằng N chưa tạo). N tính theo **giờ lịch** (không theo giờ làm việc, vì carrier vận hành liên tục) và phụ thuộc loại sự kiện trước (xem bảng bên dưới). | inference | N theo giai đoạn, giá trị khởi điểm = p95 khoảng cách làm tròn lên 12 giờ (*giả định*) | `deliverables/06-requirements/params/gap_by_stage.csv` (SIMULATED) | BR-009, BR-002 |
 | BRL-004 | Một lô được giao thất bại **tối đa 2 lần**. Sau lần thất bại thứ 2, lô phải được **hoàn về seller** hoặc chuyển người có thẩm quyền theo BRL-007 quyết định; không được xếp lần giao thứ 3 nếu thiếu phê duyệt. | constraint | Số lần tối đa = 2 | **Giả định thiết kế, chờ OQ-03** (điều khoản hợp đồng carrier). Dữ liệu giả lập được sinh với tối đa 2 lần nên nhất quán với giả định, nhưng không phải bằng chứng (SIMULATED, D-016) | BR-011 |
 | BRL-005 | **Mức ưu tiên exception:** **P1** khi loại là LOST hoặc lô đã LATE; **P2** khi lô AT_RISK hoặc loại DAMAGED, MISROUTED; **P3** các trường hợp còn lại. Khi nhiều điều kiện cùng đúng, lấy mức cao nhất. | inference | Ba mức, điều kiện như trên (*giả định*) | `09_exception_detect_resolve.csv` (SIMULATED, loại exception); D-044 | BR-009 |
 | BRL-006 | **Hạn xử lý và leo thang:** hạn xử lý tính theo giờ làm việc (BRL-013). Khi quá hạn, leo cấp 1; khi quá gấp đôi hạn, leo cấp 2. Mỗi lần leo thang tạo nhật ký và thông báo cho người nhận. | escalation | Xem ma trận bên dưới (*giả định*) | Trung vị từ phát hiện tới xử lý 20.61 giờ (SIMULATED, `09_exception_detect_resolve.csv`); RACI-001 | BR-009, BR-010 |

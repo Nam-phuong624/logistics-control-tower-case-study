@@ -1,0 +1,17 @@
+TC_ID,screens,phrases_required,missing,passed
+TC-020,SCR-02,3,,True
+TC-021,SCR-03,3,,True
+TC-022,SCR-11,4,,True
+TC-023,SCR-04,5,,True
+TC-024,SCR-05;SCR-04,2,,True
+TC-025,SCR-05,3,,True
+TC-026,SCR-01,4,,True
+TC-027,SCR-01,4,,True
+TC-028,SCR-10,2,,True
+TC-029,SCR-09,2,,True
+TC-030,SCR-12,3,,True
+TC-031,SCR-13,3,,True
+TC-032,SCR-13,2,,True
+TC-033,SCR-07,3,,True
+TC-034,SCR-01,1,SCR-01: playbook,False
+TC-035,SCR-12,1,,True

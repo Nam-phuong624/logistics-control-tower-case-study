@@ -1,0 +1,20 @@
+TC_ID,executed,passed,n_violations,sample_ids,observation
+TC-001,True,True,0,,late 4078 of 52777 = 7.73%
+TC-002,True,True,0,,flagged and excluded 1350 of 96455 = 1.4% ; late rate 6.77% before and 6.84% after (pandas = SQL 6.84%); denominator 96455 -> 95105
+TC-003,True,True,0,2017-11;2018-02;2018-03,"months over 8.0%: ['2017-11', '2018-02', '2018-03']"
+TC-004,True,True,0,2017-12;2018-01;2018-03;2018-04,"alert months (delivery cohort, n>=300): ['2017-12', '2018-01', '2018-03', '2018-04']"
+TC-005,True,True,0,,"5 fixed vectors (250 orders at 12% is a small sample and no alert; 300 orders at 8.01% alerts; exactly 8.0% does not); data: 1 delivery months under 300 orders, 0 of them over 8.0%"
+TC-006,True,True,0,,10 vectors incl. exact N (72 h is not a breach) and just above N; exact-N behaviour was undefined before BRL-003 v1.1 (DEF-002)
+TC-007,True,False,49,2018-03-11;2018-03-15;2018-03-19,"20320 of 521690 gaps (3.90%) exceed N in 11016 shipments; average 27.5 new NO_SCAN per calendar day over 739 days, 95th percentile day 110, peak day 163 vs assumed capacity 100 per day (D-056); n_violations = days over capacity. Structural: N is the p95 of interpolated gaps (D-025) so about 5% breach by design, and syn.delivery_exception has 0 NO_SCAN rows (type absent, D-047); this is not evidence about real carriers"
+TC-008,True,True,0,,Mon 10:00 +24h = Wed 10:00; Sat 18:00 +24h = Tue 18:00; Thu 08:00 +48h across Good Friday = Tue 20:00; Sunday 10:00 +4h starts Monday 08:00
+TC-009,True,True,0,,"level 1 at 1x due and level 2 at 2x due, working hours only"
+TC-010,True,True,0,,"7 fixed vectors and SQL CASE vs Python on 7381 exceptions: 0 mismatches. Queue load observation: P1 = 3982 of 7381 (53.9%) with a 4 working-hour due time (BRL-006), P2 870, P3 2529; P2 for AT_RISK shipments not computable (no snapshot in syn)"
+TC-011,True,True,0,,2619 shipments with failed attempts; max failed attempts 2; 182 shipments reached 2
+TC-012,True,True,0,,boundary days_left = R is ON_TRACK (strict less-than); seller late flag alone stays ON_TRACK
+TC-013,True,True,0,,"R2 recall/precision (15.55, 32.82), R4 (65.79, 14.32); targets 80/40 NOT met by either rule (G-03 feasibility risk); real data, in-sample, pickup-time proxy"
+TC-014,True,True,0,,flagged 8711 of 96469 = 9.03%; late 20.82% vs 5.38%; orders without a handover deadline: 0
+TC-015,True,True,0,AC;RR,"27 states; states under 30 orders (not enough sample): ['AC', 'RR']; spike plus non-spike equals total in every state: True"
+TC-016,True,True,0,,"4 fixed vectors (2 items, one LATE and one ON_TRACK -> LATE). Data: 1275 orders with several delivered shipments, 0 with mixed status, so the data does not exercise the rule"
+TC-017,True,True,0,,"window 08:00 to 21:00; 1 per level, 2 per shipment"
+TC-018,True,True,0,,no approval -> BLOCKED; four allowed fields only
+TC-019,True,True,0,,local date differs from the UTC date; the last vector shows the UTC date would wrongly give late

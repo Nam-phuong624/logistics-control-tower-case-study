@@ -173,6 +173,13 @@ def main():
                 if x not in pps:
                     pps.append(x)
         rtm.append([";".join(s["br"]), ";".join(sorted(pps)), uid, ";".join(s["uc"]), ";".join(fr[uid]), "", status])
+    tcf = OUT.parent / "10-uat" / "test-cases.csv"  # T15 fills TC_ID; keep it when this script is re-run
+    if tcf.exists():
+        by_us = {}
+        for t in csv.DictReader(open(tcf, encoding="utf-8")):
+            by_us.setdefault(t["US_ID"], []).append(t["TC_ID"])
+        for r in rtm:
+            r[5] = ";".join(by_us.get(r[2], []))
     rtm.append(["BR-019", "PP-07", "", "", "", "", "Out of Scope"])
     rtm.append(["BR-008", "PP-05", "", "", "", "", "Out of Scope"])
     with open(OUT / "rtm.csv", "w", encoding="utf-8", newline="") as f:
