@@ -1,0 +1,75 @@
+metric,value,source
+rows.customers,99441,table_profile.csv
+rows.geolocation,1000163,table_profile.csv
+rows.order_items,112650,table_profile.csv
+rows.order_payments,103886,table_profile.csv
+rows.order_reviews,99224,table_profile.csv
+rows.orders,99441,table_profile.csv
+rows.products,32951,table_profile.csv
+rows.sellers,3095,table_profile.csv
+rows.product_category_name_translation,71,table_profile.csv
+orders.first_purchase,2016-09-04 21:15:19,order_date_range.csv
+orders.last_purchase,2018-10-17 17:30:18,order_date_range.csv
+orders.first_delivery,2016-10-11 13:46:32,order_date_range.csv
+orders.last_delivery,2018-10-17 13:22:46,order_date_range.csv
+orders.months_with_data,25,orders_per_month.csv
+delivered.orders,96470,orders status=delivered with delivery date
+delivered.late_orders_day,6534,late = delivered date > estimated date
+delivered.late_pct_day,6.77,late_day / delivered
+delivered.late_orders_ts,7826,late = delivered ts > estimated ts
+delivered.late_pct_ts,8.11,late_ts / delivered
+leadtime.purchase_to_approved.median_days,0.01,delivered_lead_times.csv
+leadtime.purchase_to_approved.p90_days,1.44,delivered_lead_times.csv
+leadtime.approved_to_carrier_pickup.median_days,1.85,delivered_lead_times.csv
+leadtime.approved_to_carrier_pickup.p90_days,6.02,delivered_lead_times.csv
+leadtime.pickup_to_customer.median_days,7.1,delivered_lead_times.csv
+leadtime.pickup_to_customer.p90_days,18.9,delivered_lead_times.csv
+leadtime.purchase_to_customer.median_days,10.22,delivered_lead_times.csv
+leadtime.purchase_to_customer.p90_days,23.1,delivered_lead_times.csv
+leadtime.purchase_to_estimated.median_days,23.23,delivered_lead_times.csv
+leadtime.purchase_to_estimated.p90_days,34.28,delivered_lead_times.csv
+late.days_after_promise.median,7.53,"late orders: delivered - estimated, days"
+late.days_after_promise.p90,22.88,"late orders: delivered - estimated, days"
+anomaly.pickup_before_approved,1359,anomalies.csv
+anomaly.delivered_before_pickup,23,anomalies.csv
+anomaly.delivered_before_purchase,0,anomalies.csv
+anomaly.status_delivered_missing_delivery_date,8,anomalies.csv
+anomaly.status_delivered_missing_pickup_date,2,anomalies.csv
+anomaly.status_delivered_missing_approved_at,14,anomalies.csv
+anomaly.non_delivered_but_has_delivery_date,6,anomalies.csv
+anomaly.canceled_with_delivery_date,6,anomalies.csv
+anomaly.estimated_before_purchase,0,anomalies.csv
+anomaly.orders_without_items,775,anomalies.csv
+anomaly.orders_without_review,768,anomalies.csv
+anomaly.orders_with_multiple_reviews,547,anomalies.csv
+anomaly.reviews_duplicate_review_id,789,anomalies.csv
+anomaly.reviews_without_message,58247,anomalies.csv
+anomaly.products_missing_category,610,anomalies.csv
+anomaly.products_missing_weight_or_dims,2,anomalies.csv
+anomaly.products_zero_weight,4,anomalies.csv
+anomaly.categories_without_translation,2,anomalies.csv
+anomaly.customer_zip_not_in_geolocation,278,anomalies.csv
+anomaly.seller_zip_not_in_geolocation,7,anomalies.csv
+anomaly.geolocation_zip_with_multiple_coords,17781,anomalies.csv
+anomaly.geolocation_exact_duplicate_rows,261831,anomalies.csv
+anomaly.geolocation_zip_distinct,19015,anomalies.csv
+anomaly.payments_zero_value,9,anomalies.csv
+anomaly.items_freight_zero,383,anomalies.csv
+anomaly.orders_with_multiple_sellers,1278,anomalies.csv
+anomaly.orders_with_items,98666,anomalies.csv
+anomaly.shipments_order_seller_pairs,100010,anomalies.csv
+anomaly.customer_unique_ids,96096,anomalies.csv
+anomaly.customers_with_repeat_orders,2997,anomalies.csv
+review.late.avg_score,2.27,review_by_lateness.csv
+review.late.pct_score_1_2,62.42,review_by_lateness.csv
+review.late.orders,6381,review_by_lateness.csv
+review.on_time.avg_score,4.29,review_by_lateness.csv
+review.on_time.pct_score_1_2,9.27,review_by_lateness.csv
+review.on_time.orders,89443,review_by_lateness.csv
+late.highest_state,AL (21.41%),late_by_customer_state.csv
+late.highest_state_min500,MA (17.43%),late_by_customer_state.csv (>=500 orders)
+late.lowest_state_min500,PR (4.04%),late_by_customer_state.csv (>=500 orders)
+freight.highest_state_avg,RR (42.98),freight_by_customer_state.csv
+freight.SP_avg,15.15,freight_by_customer_state.csv
+items.pct_cross_state,63.82,"seller_state <> customer_state, order_items"
+items.pct_seller_in_SP,71.32,order_items with seller_state = SP

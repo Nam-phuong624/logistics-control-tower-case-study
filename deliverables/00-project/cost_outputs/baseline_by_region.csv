@@ -1,0 +1,6 @@
+region,delivered_orders,late_orders,late_pct,p90_days_purchase_to_customer,window_delivered_orders,window_late_pct
+Northeast,9044,1150,12.72,33.11,4669,14.44
+North,1796,154,8.57,36.56,866,12.36
+Central-West,5624,367,6.53,24.22,3113,7.93
+Southeast,66193,4048,6.12,19.62,36797,6.95
+South,13813,815,5.9,24.03,7332,6.71
