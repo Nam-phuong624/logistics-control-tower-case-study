@@ -1,4 +1,4 @@
-scenario,annual_cost_brl
-low (-50%),78143.31
-base,156286.62
-high (+50%),234429.93
+scenario,annual_cost_brl,annual_cost_without_penalty_brl
+low (-50%),78143.31,47558.31
+base,156286.62,95116.62
+high (+50%),234429.93,142674.93

@@ -1,2 +1,5 @@
-late_rate_after,late_orders_after,annual_cost_before_brl,annual_cost_after_brl,annual_saving_brl,basis
-0.05,3958,156286.62,102093.41,54193.21,SIMULATED
+scenario,monthly_cap_pct,late_rate_after_pct,avoided_late_orders_year,benefit_late_brl,benefit_ontime_wismo_brl,annual_benefit_brl,wismo_per_100_before,wismo_per_100_after,wismo_reduction_pct,basis
+conservative,10.0,6.02,1347,31526.82,6574.36,38101.18,5.86,3.82,34.8,SIMULATED unit costs on REAL volumes
+base,8.0,5.51,1754,41044.54,6574.36,47618.9,5.86,3.62,38.2,SIMULATED unit costs on REAL volumes
+optimistic,6.0,4.9,2236,52317.25,6574.36,58891.62,5.86,3.39,42.2,SIMULATED unit costs on REAL volumes
+base_cap_20month_basis,8.0,5.24,894,20924.09,4842.29,25766.38,5.51,3.52,36.2,"SIMULATED unit costs on REAL volumes, annualised x12/20"

@@ -1,0 +1,5 @@
+option,year1_cost_brl,running_cost_y2_y3_brl,benefit_share,annual_benefit_brl,net_3y_brl,simple_payback_years_on_year1_cost,basis
+A. Do nothing,0,0,0.0,0.0,0.0,,SIMULATED
+"B. Process improvement only (spreadsheets, daily huddle)",25000,0,0.25,11904.73,10714.18,2.1,SIMULATED
+C. Buy SaaS visibility platform,90000,60000,0.7,33333.23,-110000.31,2.7,SIMULATED
+D. Build Control Tower in-house (lean MVP),120000,20000,1.0,47618.9,-17143.3,2.52,SIMULATED

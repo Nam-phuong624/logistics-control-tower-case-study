@@ -1,13 +1,13 @@
 item,quantity,unit_cost_brl,unit,total,basis,formula_or_source
 "Delivered orders, window 2018-01..2018-08 (actual)",52777.0,,orders,52777.0,REAL,raw.orders
-"Late orders, window (actual, day-level)",4078.0,,orders,4078.0,REAL,D-006 definition
-"Delivered orders, annualised x1.5",79166.0,,orders,79166.0,REAL,window x 12/8 (D-013)
-"Late orders, annualised x1.5",6117.0,,orders,6117.0,REAL,window x 12/8 (D-013)
-"GMV of late orders, annualised",,,BRL,1053875.34,REAL,sum(payment_value) of late orders x 12/8
-"Late orders with review 1-2 stars, annualised",3771.0,,orders,3771.0,REAL,"one review/order, D-007; x 12/8"
-WISMO tickets from late orders,2447.0,6.0,BRL,14680.8,SIMULATED,late x 40% x R$ 6.0
-WISMO tickets from on-time orders (no visibility),2191.0,6.0,BRL,13148.82,SIMULATED,on-time x 3% x R$ 6.0
-Compensation vouchers for late orders,1223.0,15.0,BRL,18351.0,SIMULATED,late x 20% x R$ 15.0
-Manual exception handling for late orders,6117.0,8.0,BRL,48936.0,SIMULATED,late x R$ 8.0
-SLA penalty charged by the marketplace client,6117.0,10.0,BRL,61170.0,SIMULATED,late x R$ 10.0
-TOTAL simulated annual cost of the problem (2018 run-rate),,,BRL,156286.62,SIMULATED,sum of SIMULATED rows
+"Late orders, window (actual, day-level)",4078.0,,orders,4078.0,REAL,D-006
+"Delivered orders, annualised",79166.0,,orders,79166.0,REAL,window x 12/8 (D-013)
+"Late orders, annualised",6117.0,,orders,6117.0,REAL,window x 12/8 (D-013)
+"GMV of late orders, annualised (context only, not in the cost total)",,,BRL,1053875.34,REAL,sum(payment_value) x 12/8
+WISMO tickets from late orders,2447.0,6.0,BRL,14680.8,SIMULATED,late x 40% x ticket cost (D-009)
+WISMO tickets from on-time orders (no visibility),2191.0,6.0,BRL,13148.82,SIMULATED,on-time x 3% x ticket cost (D-009)
+Compensation vouchers for late orders,1223.0,15.0,BRL,18351.0,SIMULATED,late x 20% x voucher (D-010)
+Manual exception handling for late orders,6117.0,8.0,BRL,48936.0,SIMULATED,D-010
+SLA penalty charged by the marketplace client (contract assumption),6117.0,10.0,BRL,61170.0,SIMULATED,D-022
+TOTAL simulated annual cost of the problem,,,BRL,156286.62,SIMULATED,sum of SIMULATED rows
+TOTAL without SLA penalty (if the contract has none),,,BRL,95116.62,SIMULATED,D-022

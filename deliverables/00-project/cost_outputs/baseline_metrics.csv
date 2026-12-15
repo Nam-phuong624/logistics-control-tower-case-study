@@ -1,0 +1,24 @@
+metric,value,basis
+window_delivered_orders,52777,REAL
+window_late_orders,4078,REAL
+late_pct_window_2018-01_to_08,7.73,REAL
+spike_threshold_pct,8.0,design parameter (D-011)
+window_spike_months,"2018-02, 2018-03",REAL
+window_spike_share_of_late_orders_pct,55.3,REAL
+late_pct_window_non_spike_months,4.65,REAL
+late_pct_last_5_months_2018-04_to_08,4.42,REAL
+months_above_threshold_since_2017-01,3,REAL
+months_observed_since_2017-01,20,REAL
+worst_month,2018-03 (18.96%),REAL
+pct_review_1_2_window_all,13.37,REAL
+pct_review_1_2_window_late,62.94,REAL
+pct_review_1_2_window_ontime,9.28,REAL
+pct_review_1_2_alldata_late,62.42,REAL (all data 2016-2018)
+pct_review_1_2_alldata_ontime,9.27,REAL (all data 2016-2018)
+northeast_window_late_pct,14.44,REAL
+southeast_window_late_pct,6.95,REAL
+g02_target_close_2_3_of_gap,9.4,derived (D-021)
+wismo_per_100_orders_baseline,5.86,SIMULATED (D-009)
+wismo_per_100_orders_after_base,3.62,SIMULATED
+wismo_reduction_pct_base,38.2,SIMULATED
+g05_expected_pct_review_1_2_after_base,12.24,derived from window conditional rates

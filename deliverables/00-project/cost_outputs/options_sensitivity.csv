@@ -1,0 +1,109 @@
+benefit_scenario,monthly_cap_pct,price_factor,share_variant,option,benefit_share,annual_benefit_brl,net_3y_brl
+conservative,10.0,0.5,low_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,0.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,2857.59,-16427.23
+conservative,10.0,0.5,low_share,C. Buy SaaS visibility platform,0.5,9525.3,-181424.12
+conservative,10.0,0.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,15240.47,-114278.58
+conservative,10.0,0.5,base_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,0.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,4762.65,-10712.06
+conservative,10.0,0.5,base_share,C. Buy SaaS visibility platform,0.7,13335.41,-169993.76
+conservative,10.0,0.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,19050.59,-102848.23
+conservative,10.0,0.5,high_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,0.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,7620.24,-2139.29
+conservative,10.0,0.5,high_share,C. Buy SaaS visibility platform,0.9,17145.53,-158563.41
+conservative,10.0,0.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,19050.59,-102848.23
+conservative,10.0,1.0,low_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.0,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,5715.18,-7854.47
+conservative,10.0,1.0,low_share,C. Buy SaaS visibility platform,0.5,19050.59,-152848.23
+conservative,10.0,1.0,low_share,D. Build Control Tower in-house (lean MVP),0.8,30480.94,-68557.17
+conservative,10.0,1.0,base_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.0,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,9525.3,3575.89
+conservative,10.0,1.0,base_share,C. Buy SaaS visibility platform,0.7,26670.83,-129987.52
+conservative,10.0,1.0,base_share,D. Build Control Tower in-house (lean MVP),1.0,38101.18,-45696.46
+conservative,10.0,1.0,high_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.0,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,15240.47,20721.42
+conservative,10.0,1.0,high_share,C. Buy SaaS visibility platform,0.9,34291.06,-107126.81
+conservative,10.0,1.0,high_share,D. Build Control Tower in-house (lean MVP),1.0,38101.18,-45696.46
+conservative,10.0,1.5,low_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,8572.77,718.3
+conservative,10.0,1.5,low_share,C. Buy SaaS visibility platform,0.5,28575.89,-124272.33
+conservative,10.0,1.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,45721.42,-22835.73
+conservative,10.0,1.5,base_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,14287.94,17863.84
+conservative,10.0,1.5,base_share,C. Buy SaaS visibility platform,0.7,40006.25,-89981.26
+conservative,10.0,1.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,57151.78,11455.34
+conservative,10.0,1.5,high_share,A. Do nothing,0.0,0.0,0.0
+conservative,10.0,1.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,22860.71,43582.14
+conservative,10.0,1.5,high_share,C. Buy SaaS visibility platform,0.9,51436.6,-55690.19
+conservative,10.0,1.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,57151.78,11455.34
+base,8.0,0.5,low_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,0.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,3571.42,-14285.75
+base,8.0,0.5,low_share,C. Buy SaaS visibility platform,0.5,11904.72,-174285.82
+base,8.0,0.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,19047.56,-102857.32
+base,8.0,0.5,base_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,0.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,5952.36,-7142.91
+base,8.0,0.5,base_share,C. Buy SaaS visibility platform,0.7,16666.61,-160000.16
+base,8.0,0.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,23809.45,-88571.65
+base,8.0,0.5,high_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,0.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,9523.78,3571.34
+base,8.0,0.5,high_share,C. Buy SaaS visibility platform,0.9,21428.5,-145714.48
+base,8.0,0.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,23809.45,-88571.65
+base,8.0,1.0,low_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.0,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,7142.84,-3571.49
+base,8.0,1.0,low_share,C. Buy SaaS visibility platform,0.5,23809.45,-138571.65
+base,8.0,1.0,low_share,D. Build Control Tower in-house (lean MVP),0.8,38095.12,-45714.64
+base,8.0,1.0,base_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.0,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,11904.72,10714.18
+base,8.0,1.0,base_share,C. Buy SaaS visibility platform,0.7,33333.23,-110000.31
+base,8.0,1.0,base_share,D. Build Control Tower in-house (lean MVP),1.0,47618.9,-17143.3
+base,8.0,1.0,high_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.0,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,19047.56,32142.68
+base,8.0,1.0,high_share,C. Buy SaaS visibility platform,0.9,42857.01,-81428.97
+base,8.0,1.0,high_share,D. Build Control Tower in-house (lean MVP),1.0,47618.9,-17143.3
+base,8.0,1.5,low_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,10714.25,7142.76
+base,8.0,1.5,low_share,C. Buy SaaS visibility platform,0.5,35714.18,-102857.48
+base,8.0,1.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,57142.68,11428.04
+base,8.0,1.5,base_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,17857.09,28571.26
+base,8.0,1.5,base_share,C. Buy SaaS visibility platform,0.7,49999.84,-60000.46
+base,8.0,1.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,71428.35,54285.05
+base,8.0,1.5,high_share,A. Do nothing,0.0,0.0,0.0
+base,8.0,1.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,28571.34,60714.02
+base,8.0,1.5,high_share,C. Buy SaaS visibility platform,0.9,64285.52,-17143.45
+base,8.0,1.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,71428.35,54285.05
+optimistic,6.0,0.5,low_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,0.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,4416.87,-11749.39
+optimistic,6.0,0.5,low_share,C. Buy SaaS visibility platform,0.5,14722.9,-165831.28
+optimistic,6.0,0.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,23556.65,-89330.06
+optimistic,6.0,0.5,base_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,0.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,7361.45,-2915.64
+optimistic,6.0,0.5,base_share,C. Buy SaaS visibility platform,0.7,20612.07,-148163.8
+optimistic,6.0,0.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,29445.81,-71662.57
+optimistic,6.0,0.5,high_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,0.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,11778.32,10334.97
+optimistic,6.0,0.5,high_share,C. Buy SaaS visibility platform,0.9,26501.23,-130496.31
+optimistic,6.0,0.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,29445.81,-71662.57
+optimistic,6.0,1.0,low_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.0,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,8833.74,1501.23
+optimistic,6.0,1.0,low_share,C. Buy SaaS visibility platform,0.5,29445.81,-121662.57
+optimistic,6.0,1.0,low_share,D. Build Control Tower in-house (lean MVP),0.8,47113.3,-18660.11
+optimistic,6.0,1.0,base_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.0,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,14722.9,19168.72
+optimistic,6.0,1.0,base_share,C. Buy SaaS visibility platform,0.7,41224.13,-86327.6
+optimistic,6.0,1.0,base_share,D. Build Control Tower in-house (lean MVP),1.0,58891.62,16674.86
+optimistic,6.0,1.0,high_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.0,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,23556.65,45669.94
+optimistic,6.0,1.0,high_share,C. Buy SaaS visibility platform,0.9,53002.46,-50992.63
+optimistic,6.0,1.0,high_share,D. Build Control Tower in-house (lean MVP),1.0,58891.62,16674.86
+optimistic,6.0,1.5,low_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.5,low_share,"B. Process improvement only (spreadsheets, daily huddle)",0.15,13250.61,14751.84
+optimistic,6.0,1.5,low_share,C. Buy SaaS visibility platform,0.5,44168.72,-77493.86
+optimistic,6.0,1.5,low_share,D. Build Control Tower in-house (lean MVP),0.8,70669.94,52009.83
+optimistic,6.0,1.5,base_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.5,base_share,"B. Process improvement only (spreadsheets, daily huddle)",0.25,22084.36,41253.07
+optimistic,6.0,1.5,base_share,C. Buy SaaS visibility platform,0.7,61836.2,-24491.4
+optimistic,6.0,1.5,base_share,D. Build Control Tower in-house (lean MVP),1.0,88337.43,105012.29
+optimistic,6.0,1.5,high_share,A. Do nothing,0.0,0.0,0.0
+optimistic,6.0,1.5,high_share,"B. Process improvement only (spreadsheets, daily huddle)",0.4,35334.97,81004.92
+optimistic,6.0,1.5,high_share,C. Buy SaaS visibility platform,0.9,79503.69,28511.06
+optimistic,6.0,1.5,high_share,D. Build Control Tower in-house (lean MVP),1.0,88337.43,105012.29
