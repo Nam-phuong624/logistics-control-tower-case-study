@@ -1,0 +1,7 @@
+stage,n,median_h,p90_h
+S1 pickup -> hub in,97717,16.56,45.87
+S2 hub in -> hub out,97717,12.12,34.97
+S3 hub out -> arrived dest hub (cross-hub only),60413,92.14,228.07
+S4 arrived dest hub -> out for delivery,60413,56.7,146.51
+S5 out for delivery -> delivered,97752,20.49,62.15
+S0 pickup -> delivered (total),97810,170.17,452.15

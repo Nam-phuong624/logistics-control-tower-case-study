@@ -1,0 +1,6 @@
+leg,n,median_days,p90_days,mean_days
+purchase_to_approved,96455,0.01,1.44,0.43
+approved_to_carrier_pickup,95105,1.85,6.02,2.85
+pickup_to_customer,96432,7.1,18.9,9.33
+purchase_to_customer,96455,10.22,23.1,12.56
+purchase_to_estimated,96455,23.23,34.28,23.73

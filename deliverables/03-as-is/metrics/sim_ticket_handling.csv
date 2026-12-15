@@ -1,0 +1,5 @@
+ticket_type,tickets,median_handling_h,p90_handling_h
+WISMO,5753,36.12,64.55
+DELAY_COMPLAINT,2412,35.67,64.44
+DAMAGE,851,34.9,64.35
+WRONG_ITEM,470,37.77,63.95

@@ -1,0 +1,2 @@
+shipments_delivered_or_returned,shipments_with_failed_attempt,pct_failed_first_attempt,first_attempt_success_pct,max_failed_attempts,shipments_2plus_failed,returned_to_sender
+97885,2619,2.68,97.32,2,182,75
