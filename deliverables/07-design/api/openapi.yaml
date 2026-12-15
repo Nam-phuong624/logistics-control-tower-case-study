@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Atlas Control Tower API (Phase 1) - SIMULATED
-  version: 1.1.0
+  version: 1.2.0
   description: |
     Contract for the Control Tower Phase 1 (SRS-001, API-001). All data in the examples is SIMULATED.
     Timestamps are ISO 8601 in UTC; date fields marked "local date" use America/Sao_Paulo (BRL-012).
@@ -16,6 +16,7 @@ tags:
   - name: Notifications
   - name: Carriers
   - name: KPI
+  - name: Public tracking
 security:
   - bearerAuth: []
 paths:
@@ -564,6 +565,96 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+  /public/tracking/{token}:
+    get:
+      tags: [Public tracking]
+      summary: Open the customer reschedule page (R2, CR-001)
+      description: |
+        Public endpoint without login; access is by the personal token sent in the notification (FR-038, US-034).
+        Returns only the six fields of PublicTracking (order code, status, failed attempts, canReschedule, selectable dates, expiry) and no name, address or contact (BRL-019, NFR-008, NFR-016). Not part of the R1 build.
+        Requests are limited to 10 per minute per address (NFR-016) and every use is logged.
+      operationId: getPublicTracking
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ReschedToken'
+      responses:
+        '200':
+          description: Order code, status and selectable dates
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicTracking' }
+              example:
+                orderCode: ORD-0001234
+                status: DELIVERY_ATTEMPT_FAILED
+                failedAttempts: 1
+                canReschedule: true
+                selectableDates: ['2027-06-14', '2027-06-15', '2027-06-16']
+                expiresAt: '2027-06-13T15:00:00Z'
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410':
+          description: The link is expired or already used
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: LINK_EXPIRED, message: This link is no longer valid }
+        '429':
+          description: Too many requests from this address
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: RATE_LIMITED, message: Try again later }
+  /public/tracking/{token}/reschedule:
+    post:
+      tags: [Public tracking]
+      summary: Ask for a new delivery date (R2, CR-001)
+      description: |
+        Records the request as the next delivery attempt under BRL-004 and BRL-021 (FR-039, US-034). The date must be one of the
+        selectable dates (3 working days, BRL-013). The Operator confirms with the carrier, so the response is "requested", not "scheduled".
+      operationId: postReschedule
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ReschedToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestedDate]
+              properties:
+                requestedDate: { type: string, format: date, description: local date, America/Sao_Paulo }
+            example: { requestedDate: '2027-06-15' }
+      responses:
+        '201':
+          description: Request recorded and shown to the Operator on the exception
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestStatus: { type: string, enum: [REQUESTED] }
+                  requestedDate: { type: string, format: date }
+              example: { requestStatus: REQUESTED, requestedDate: '2027-06-15' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: The shipment already has two failed attempts (BRL-004) or a request is already open
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: ATTEMPT_LIMIT, message: No further delivery attempt can be requested }
+        '410':
+          description: The link is expired or already used
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: LINK_EXPIRED, message: This link is no longer valid }
+        '429':
+          description: Too many requests from this address
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: RATE_LIMITED, message: Try again later }
 components:
   securitySchemes:
     bearerAuth:
@@ -577,6 +668,13 @@ components:
       name: X-Carrier-Key
       description: Key issued per carrier for the event push channel.
   parameters:
+    ReschedToken:
+      name: token
+      in: path
+      required: true
+      schema: { type: string, minLength: 22 }
+      description: Random token of at least 128 bits (NFR-016)
+      example: Zk3v9Qm1xT7aB2cD5eF8gH
     ShipmentId:
       name: shipmentId
       in: path
@@ -752,3 +850,15 @@ components:
               otdPct: { type: number, nullable: true, description: (shipments - lateShipments) / shipments * 100 with late as BRL-001 }
               latePct: { type: number, nullable: true }
               sampleSufficient: { type: boolean, description: false when fewer than 30 shipments }
+    PublicTracking:
+      type: object
+      description: Public view of a shipment for the reschedule page; no name, address or contact (BRL-019, NFR-008)
+      properties:
+        orderCode: { type: string }
+        status: { type: string }
+        failedAttempts: { type: integer, minimum: 0, maximum: 2 }
+        canReschedule: { type: boolean, description: false when the shipment has 2 failed attempts }
+        selectableDates:
+          type: array
+          items: { type: string, format: date }
+        expiresAt: { type: string, format: date-time }

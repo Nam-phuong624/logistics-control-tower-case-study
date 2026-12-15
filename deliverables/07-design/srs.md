@@ -1,10 +1,10 @@
 ---
 id: SRS-001
 title: Software Requirements Specification — Control Tower Phase 1
-version: 1.1
+version: 1.2
 status: Draft
 author: Lead BA
-date: 2027-02-15
+date: 2027-03-19
 related: [BRD-001, US-DOC-001, UC-DOC-001, BRL-DOC-001, NFR-DOC-001, ERD-001, DD-001, SM-001, SEQ-001, API-001]
 ---
 
@@ -113,6 +113,8 @@ Cú pháp: "The system shall…". Mỗi FR ghi **Input → Processing → Output
 | FR-022 | The system shall hold a level 1 notification for approval by a Customer Service user during the pilot period and shall record approvals and rejections with the reason. | Input: nội dung dự kiến. Processing: hàng chờ duyệt. Output: gửi hoặc không gửi; lý do từ chối được ghi. | US-021, US-023; BRL-008; UC-04 |
 | FR-023 | The system shall block sending of any proactive notification until the legal basis is recorded as approved, shall limit the content to the fields allowed by BRL-019, and shall log every message sent or blocked. | Input: quyết định gửi, trạng thái phê duyệt pháp lý. Processing: BRL-019. Output: thông báo gửi qua gateway hoặc bị chặn; bản ghi nhật ký. | US-024; BRL-019; NFR-008; UC-04 |
 | FR-024 | The system shall report, for a chosen period, the number of notifications sent and the share of notified shipments that were later delivered on time. | Input: kỳ báo cáo. Processing: so thông báo với kết quả giao. Output: báo cáo báo sai. | US-023; BRL-008; UC-04 |
+| FR-038 | The system shall, after the first failed delivery attempt of a shipment, issue a personal reschedule link with a random token valid for 72 hours, send it only through the notification path of FR-023 (legal gate and allowed fields) and show on the public page only the six fields of the PublicTracking schema (order code, status, number of failed attempts, whether rescheduling is allowed, selectable dates and link expiry) and no name, address or contact. | Input: sự kiện DELIVERY_ATTEMPT_FAILED lần đầu, trạng thái phê duyệt pháp lý. Processing: BRL-021, BRL-019, NFR-016. Output: link gửi qua gateway hoặc bị chặn; trang công khai. | US-034; BRL-019, BRL-021; NFR-016; UC-04 |
+| FR-039 | The system shall record a customer reschedule request as the next delivery attempt under BRL-004, show it on the exception for the Operator to confirm with the carrier, refuse it when the shipment already has two failed attempts or the link is expired or used, limit requests per address, and log every use of the link. | Input: token, ngày chọn. Processing: BRL-004, BRL-021, NFR-016. Output: yêu cầu đổi lịch gắn exception hoặc thông báo từ chối; nhật ký. | US-034; BRL-004, BRL-021; NFR-016; UC-04 |
 
 ### Carrier
 
@@ -164,7 +166,7 @@ Cú pháp: "The system shall…". Mỗi FR ghi **Input → Processing → Output
 | US-031 | FR-029, FR-006 (phần loại khỏi KPI) |
 | US-033 | FR-035, FR-036 |
 
-Story Should và Could cũng được phủ: US-007 (FR-030), US-008 (FR-006, FR-034), US-011 (FR-010), US-012 (FR-031), US-013 (FR-014), US-019 (FR-020), US-021 và US-022 (FR-021), US-023 (FR-022, FR-024), US-025 (FR-025), US-026 và US-027 (FR-026, FR-027), US-028 (FR-033), US-030 (FR-032), US-032 (FR-036).
+Story Should và Could cũng được phủ: US-007 (FR-030), US-008 (FR-006, FR-034), US-011 (FR-010), US-012 (FR-031), US-013 (FR-014), US-019 (FR-020), US-021 và US-022 (FR-021), US-023 (FR-022, FR-024), US-025 (FR-025), US-026 và US-027 (FR-026, FR-027), US-028 (FR-033), US-030 (FR-032), US-032 (FR-036), US-034 (FR-038, FR-039), thêm theo CR-001 và hoãn sang R2.
 
 ## Data Requirements
 
@@ -185,6 +187,7 @@ Story Should và Could cũng được phủ: US-007 (FR-030), US-008 (FR-006, FR
 | IF-4 | Notification gateway | Hệ thống → khách | Gateway nhận nội dung đã duyệt (chỉ tên gọi, mã đơn, trạng thái, ngày dự kiến mới), trả trạng thái gửi (đã gửi, lỗi). Gửi trong 08:00 đến 21:00, ngoài khung thì hoãn đến 08:00; gửi lỗi thì thử lại tối đa 2 lần cách 30 phút (giả định SIMULATED, D-051) rồi ghi nhật ký gửi lỗi và báo CS xử lý tay (không thêm trạng thái mới vào SM-001). Chỉ gửi khi căn cứ pháp lý còn hiệu lực ở lúc gửi (D-050, BRL-019) | FR-021, FR-023 |
 | IF-5 | CS và vận hành | Người dùng ↔ hệ thống | Giao diện web; REST API cho tra cứu lô, sự kiện, exception, scorecard. **Ngoài hệ thống:** yêu cầu xử lý exception gửi tới carrier (điện thoại, email) do Operator thực hiện, hệ thống chỉ ghi lại hành động CONTACT_CARRIER và ghi chú, không gửi yêu cầu cho carrier trong Phase 1 | API-001 |
 | IF-6 | BI export | Hệ thống → BI | Bộ dữ liệu KPI theo ngày | FR-029 |
+| IF-7 | Trang đổi lịch công khai (R2, CR-001) | Khách → hệ thống | Trang web không đăng nhập, truy cập bằng token trong URL; chỉ hiển thị sáu trường của PublicTracking (mã đơn, trạng thái, số lần giao thất bại, cờ được phép đổi lịch, các ngày được chọn, hạn của link); mô tả API ở `openapi.yaml` v1.2.0 (`/public/tracking/{token}`) | FR-038, FR-039, NFR-016 |
 
 Các ID IF-n là nhãn cục bộ của tài liệu này (D-044), không phải ID truy vết trong `docs/conventions.md`.
 
@@ -196,7 +199,7 @@ Không định nghĩa lại; tham chiếu NFR-DOC-001 (`nfr.md`):
 |---|---|---|
 | Performance | NFR-001, NFR-002, NFR-003, NFR-004 | FR-002, FR-003, FR-007, FR-009, FR-010, FR-021 |
 | Availability | NFR-005, NFR-006 | Toàn hệ thống |
-| Security | NFR-007, NFR-008 | FR-023, FR-035 |
+| Security | NFR-007, NFR-008, NFR-016 | FR-023, FR-035, FR-038, FR-039 |
 | Audit | NFR-009 | FR-018, FR-023, FR-035, FR-036 |
 | Data Retention | NFR-010 | Dữ liệu cá nhân của khách |
 | Scalability | NFR-011 | FR-002, FR-003, FR-010; giới hạn 600 yêu cầu mỗi phút mỗi khóa của IF-1 nằm trên mức đỉnh 7,788 sự kiện mỗi ngày của NFR-011 |

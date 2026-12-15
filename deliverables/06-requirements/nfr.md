@@ -1,10 +1,10 @@
 ---
 id: NFR-DOC-001
 title: Non-Functional Requirements
-version: 1.0
+version: 1.1
 status: Draft
 author: Lead BA
-date: 2027-02-08
+date: 2027-03-19
 related: [BRD-001, BRL-DOC-001, AR-001, ELS-001, CHARTER-001, DEC-LOG]
 ---
 
@@ -12,7 +12,7 @@ related: [BRD-001, BRL-DOC-001, AR-001, ELS-001, CHARTER-001, DEC-LOG]
 
 > **SIMULATED / giả định:** ngưỡng ghi *(giả định)* là đề xuất của BA chưa có xác nhận của IT (SH-07) hay Legal (SH-13); chúng nằm trong D-044. Phần sizing dùng số **thật** của đơn hàng (Olist) và số **SIMULATED** của lớp sự kiện (hệ số sự kiện trên mỗi lô là tham số thiết kế, D-025). Nguồn tính: `src/analysis/nfr_sizing.py` → `deliverables/06-requirements/params/`.
 
-Tài liệu này **định nghĩa** NFR-001..NFR-015. Mỗi NFR đo được bằng một phép đo và một ngưỡng; cột *Cách kiểm* chỉ rõ test sẽ chạy ở T15. Upstream: BR (BRD-001), BRL (business-rules.md).
+Tài liệu này **định nghĩa** NFR-001..NFR-016. Mỗi NFR đo được bằng một phép đo và một ngưỡng; cột *Cách kiểm* chỉ rõ test sẽ chạy ở T15. Upstream: BR (BRD-001), BRL (business-rules.md).
 
 ## Performance
 
@@ -36,6 +36,7 @@ Tài liệu này **định nghĩa** NFR-001..NFR-015. Mỗi NFR đo được b�
 |---|---|---|---|---|
 | NFR-007 | Phân quyền theo vai trò, tối thiểu đủ dùng | Có tối thiểu 6 vai trò: Operator, Hub Ops Manager, CS, Carrier Manager, Executive (chỉ xem), Admin. Chỉ vai trò CS xem được tên và liên hệ khách; carrier ngoài chỉ thấy lô của chính họ; 0 truy cập trái quyền trong bộ test quyền | Ma trận quyền × hành động, 100% ô được test | BR-014, BR-016 |
 | NFR-008 | Bảo vệ dữ liệu cá nhân theo LGPD | Mã hóa khi truyền (TLS 1.2 trở lên) và khi lưu; thông báo cho khách chỉ chứa các trường của BRL-019; không lưu số giấy tờ định danh của khách | Quét cấu hình, kiểm tra mẫu 100 thông báo | BR-014 |
+| NFR-016 | Link đổi lịch công khai phải khó đoán, có hạn và bị giới hạn tần suất (CR-001) | Token ngẫu nhiên ≥ 128 bit; hạn 72 giờ và dùng một lần cho mỗi lần giao thất bại; trang và phản hồi API chỉ có sáu trường của `PublicTracking` (mã đơn, trạng thái, số lần giao thất bại, cờ được phép đổi lịch, các ngày được chọn, thời điểm hết hạn của link) và không có tên, địa chỉ, liên hệ; tối đa 10 yêu cầu mỗi phút mỗi địa chỉ IP, vượt thì trả 429; 100% lượt truy cập được ghi nhật ký *(giả định, D-057)* | Kiểm thử bảo mật: đoán token (0 trúng trong mẫu 100,000 lần thử), link hết hạn, vượt tần suất, quét trang tìm dữ liệu cá nhân | BR-014, BR-021 |
 
 ## Audit
 
@@ -78,11 +79,12 @@ Khác biệt hai số tháng: **8,314** là số đơn **được giao** trong t
 
 ## Coverage
 
-Nhóm theo yêu cầu của task: Performance (NFR-001..004), Security (NFR-007, 008), Availability (NFR-005, 006), Usability (NFR-012, 013), Data Retention (NFR-010), Audit (NFR-009), Scalability (NFR-011), Data Quality (NFR-014), Data Freshness (NFR-015).
+Nhóm theo yêu cầu của task: Performance (NFR-001..004), Security (NFR-007, 008, 016), Availability (NFR-005, 006), Usability (NFR-012, 013), Data Retention (NFR-010), Audit (NFR-009), Scalability (NFR-011), Data Quality (NFR-014), Data Freshness (NFR-015).
 
 | Nguồn NFR | NFR |
 |---|---|
 | F-12 (cập nhật 15 đến 30 phút, không thêm nhập liệu) | NFR-001, NFR-012 |
 | R-03, R-04 (cờ sai, LGPD) | NFR-004, NFR-008, NFR-009, NFR-010 |
+| CR-001 (link đổi lịch công khai) | NFR-016 |
 | R-07 (đột biến sản lượng) | NFR-011 |
 | C-04, D-006 (một định nghĩa KPI) | NFR-014 |

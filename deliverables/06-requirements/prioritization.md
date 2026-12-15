@@ -1,10 +1,10 @@
 ---
 id: PRIO-001
 title: Prioritisation (MoSCoW)
-version: 1.1
+version: 1.2
 status: Draft
 author: Lead BA
-date: 2027-02-08
+date: 2027-03-19
 related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-001]
 ---
 
@@ -51,6 +51,7 @@ related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-0
 | US-031 | EP-06 | BR-020 | H (D-006) | S | **Must** | R1, Sprint 4 |
 | US-032 | EP-07 | BR-007, BR-009, BR-013 | M | M | **Should** | R1.1 (trước đây R1 stretch, D-053) |
 | US-033 | EP-07 | BR-010, BR-014 | H (LGPD, kiểm toán) | M | **Must** | R1, Sprint 4 |
+| US-034 | EP-04 | BR-021 | L (G-04 trần thấp, CR-001) | L | **Should** | R2 (CR-001, hoãn) |
 
 ### Won't have (trong Phase 1)
 
@@ -68,10 +69,10 @@ related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-0
 | Mức | Số story | Điểm tương đối (S = 1, M = 3, L = 5) |
 |---|---|---|
 | Must | 18 (US-001, 002, 003, 004, 005, 006, 009, 010, 014, 015, 016, 017, 018, 020, 024, 029, 031, 033) | 48 (4 S, 13 M, 1 L) |
-| Should | 12 (US-007, 011, 012, 013, 019, 021, 022, 023, 025, 026, 027, 032) | 40 (1 S, 8 M, 3 L) |
+| Should | 13 (US-007, 011, 012, 013, 019, 021, 022, 023, 025, 026, 027, 032, 034) | 45 (1 S, 8 M, 4 L) |
 | Could | 3 (US-008, 028, 030) | 7 (1 S, 2 M) |
 | Won't | 6 hạng mục ngoài phạm vi | n/a |
-| **Tổng** | **33 story** | **95** |
+| **Tổng** | **34 story** | **100** |
 
 ## Rationale
 

@@ -1,10 +1,10 @@
 ---
 id: UAT-001
 title: UAT Plan
-version: 1.0
+version: 1.1
 status: Draft
 author: Lead BA
-date: 2027-03-12
+date: 2027-03-19
 related: [BRD-001, US-DOC-001, BRL-DOC-001, NFR-DOC-001, SRS-001, UI-001, REL-001, RTM-001]
 ---
 
@@ -15,6 +15,8 @@ related: [BRD-001, US-DOC-001, BRL-DOC-001, NFR-DOC-001, SRS-001, UI-001, REL-00
 ## Scope
 
 **Trong phạm vi UAT của R1** (REL-001): 18 story Must (US-001 đến US-006, 009, 010, 014 đến 018, 020, 024, 029, 031, 033) và US-013. Các story R1.1 (US-011, 012, 021, 022, 023, 032) đã có test case để chuẩn bị nhưng chỉ chạy khi R1.1 được build. Story Deferred (R2, Backlog) chỉ có test case dữ liệu khi quy tắc tính được (ví dụ TC-011 cho BRL-004).
+
+**Thêm ở v1.1 (CR-001):** US-034 (khách tự đổi lịch qua link) được CCB hoãn sang R2 nên TC-052 đến TC-057 đã được viết nhưng thuộc UAT của R2, không tính vào Exit Criteria của R1.
 
 **Ngoài phạm vi:** kiểm thử hiệu năng tải ở quy mô 3 lần đỉnh (NFR-011) ngoài các test NFR đã liệt kê, kiểm thử xuyên tạo ở carrier thật, chức năng đổi ngày hứa (Won't), penetration test (thuộc IT).
 

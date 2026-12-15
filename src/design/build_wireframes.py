@@ -116,12 +116,19 @@ body = f"""
   ["S-EX-01", "Delta Norte (C04)", "H06", "2018-09-20", pill("AT_RISK","p2"), "OPEN_EXCEPTION"],
   ["S-EX-02", "Cruzeiro Log (C02)", "H02", "2018-09-19", pill("AT_RISK","p2"), "THRESHOLD"]])}
 <span class="lbl">Delivered late (LATE) and lost shipments are not AT_RISK; they appear in SCR-02 with their own status.</span>
+<div class="box"><span class="lbl">Peak-month playbook (US-013, DEF-003): <a href="#">Open playbook</a> (document, Phase 1a)</span>
+<span class="lbl">Decision record for alert CA-0007 (example): action chosen by the Head of Transportation, with the reason, time and author</span>
+{tbl(["Alert","Action","Reason","Decided by","Decided at"],
+ [["CA-0007","REROUTE_WITHIN_REGION","Northeast volume spike (example)","Fernanda Costa (SIMULATED)","2027-11-18 14:05"],
+  ["CA-0008","(no decision yet)","","",""]])}
+<span class="input">Action: REROUTE_WITHIN_REGION / ADD_STAFFING / EARLY_NOTIFY / MONITOR_ONLY</span> <span class="input">Reason (required)</span> <span class="btn pri">Record decision</span></div>
 """
 page("SCR-01", "Control Tower overview", "COO (Ricardo), Operator (Gabriel), Hub Ops Manager (Paulo)",
-     "US-009, US-010, US-014, US-017",
+     "US-009, US-010, US-013, US-014, US-017",
      ["Tiles refresh at least every 15 minutes (NFR-003); month-to-date rate recomputed daily at 06:00 America/Sao_Paulo and alert sent before 09:00 (BRL-011, US-010).",
       "Month-to-date tile uses delivery-month cohort; the purchase-month cohort bars are the G-01 KPI (D-045). Months under 300 delivered orders show a small-sample label.",
-      "Stale carrier banner appears after 30 minutes without an event (NFR-015). Escalation banner links to SCR-04."],
+      "Stale carrier banner appears after 30 minutes without an event (NFR-015). Escalation banner links to SCR-04.",
+      "Playbook panel: the link opens the playbook; Record decision needs an action and a reason and is audit logged (US-013 AC-2, FR-014). One decision per alert."],
      body)
 
 # ---------- SCR-02 Shipment search ----------

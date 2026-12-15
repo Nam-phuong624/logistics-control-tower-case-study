@@ -1,10 +1,10 @@
 ---
 id: BRD-001
 title: Business Requirements Document — Shipment Visibility & Exception Management (Control Tower), Phase 1
-version: 1.0
+version: 1.1
 status: Baselined
 author: Lead BA
-date: 2027-02-03
+date: 2027-03-19
 related: [CHARTER-001, BC-001, STK-001, RACI-001, ELS-001, PP-REG-001, RCA-001, AR-001, TOBE-001, GAP-REG-001, OPT-ANALYSIS-001, DEC-LOG]
 ---
 
@@ -29,7 +29,7 @@ related: [CHARTER-001, BC-001, STK-001, RACI-001, ELS-001, PP-REG-001, RCA-001, 
 
 **Khuyến nghị đã chốt ở T08 (OPT-ANALYSIS-001).** Bắt đầu **OPT-A** (cải tiến quy trình, chi phí R$ 25,000, thua lỗ tối đa bị chặn) và giữ **OPT-C** (tự xây MVP gọn) làm giải pháp đích có điều kiện ở cổng tuần 6; OPT-A không qua bộ lọc must-have của T08 nên chỉ là bước đệm. Khuyến nghị không dựa vào NPV (OPT-A âm ở 7 trên 12 tổ hợp).
 
-**Phạm vi BRD.** 20 yêu cầu nghiệp vụ (BR-001 đến BR-020) trong 6 capability, độc lập với giải pháp, áp dụng cho cả OPT-A và OPT-C; bảng "BR theo phase" (mục Scope) cho biết yêu cầu nào đạt được ở OPT-A và yêu cầu nào cần OPT-C. Mọi pain point PP-01 đến PP-12 được xử lý hoặc loại khỏi phạm vi có lý do (Phụ lục).
+**Phạm vi BRD.** 21 yêu cầu nghiệp vụ (BR-001 đến BR-021; BR-021 thêm ở v1.1 theo CR-001) trong 6 capability, độc lập với giải pháp, áp dụng cho cả OPT-A và OPT-C; bảng "BR theo phase" (mục Scope) cho biết yêu cầu nào đạt được ở OPT-A và yêu cầu nào cần OPT-C. Mọi pain point PP-01 đến PP-12 được xử lý hoặc loại khỏi phạm vi có lý do (Phụ lục).
 
 **Trạng thái Baselined có nghĩa gì.** Tập yêu cầu và ưu tiên được đóng băng làm baseline cho T10 đến T13; thay đổi đi qua change request (T16) và `deliverables/11-change/change-log.md`. Cách thực hiện (OPT-A hay OPT-C) vẫn chờ cổng tuần 6; BRD không phụ thuộc vào kết quả đó.
 
@@ -87,6 +87,7 @@ G-05 (review 1 đến 2 sao) là chỉ số kéo theo, không phải mục tiêu
 | BR-018 | 1a (một phần) + 1b | KPI theo lane thủ công | Hai tầng tự động, tách spike |
 | BR-019 | 1a | Báo cáo phân tích định kỳ (như AR-001) | Tự động hóa |
 | BR-020 | 1a | Toàn bộ (từ điển KPI) | Không |
+| BR-021 | 1b (R2, hoãn theo CR-001) | Không | Toàn bộ (cần link tracking, lịch giao lại và căn cứ pháp lý DEP-3) |
 
 Các yêu cầu OPT-A không đạt được (BR-004, BR-005, BR-007) chỉ có ở Phase 1b. Nếu cổng tuần 6 không đạt và dừng ở OPT-A, ba BR này không được thực hiện trong Phase 1.
 
@@ -158,6 +159,7 @@ Quy ước. **Priority** theo MoSCoW và kế thừa từ GAP-REG-001 (Must là 
 | BR-012 | Atlas must be able to answer a customer's or client's "where is my order" inquiry from one place, with the current status and the expected delivery date, without contacting the carrier. | WISMO là 60.64% ticket, 5.89 / 100 đơn (SIMULATED); xử lý trung vị 36.12 giờ elapsed. | PP-02; G-04; F-05; GAP-01 | Must | WISMO / 100 đơn: baseline 5.86 (SIMULATED, D-009; generator cho 5.89, D-035), mục tiêu ≤ 4.10 (G-04). Tỷ lệ ticket WISMO trả lời không cần liên hệ carrier: mục tiêu đề xuất ≥ 90%, chốt ở T14 |
 | BR-013 | Atlas must be able to tell a customer in advance when their order is likely or certain to be late, distinguishing the two situations, and to control how many wrong notifications reach customers. | Điểm review đơn trễ 2.27 so với 4.29 và 62.42% đơn trễ chấm 1 đến 2 sao (thật, toàn bộ 2016-2018; cửa sổ 2018-01..08 là 62.94%); trễ 1 đến 3 ngày đã có 32.18% 1 đến 2 sao (Finding 4, AR-001). CS và Hub Ops chưa đồng ý ngưỡng (C-01). Hai mức ("có thể chậm", "chắc chắn chậm") và giai đoạn thử do CS duyệt tin đầu là quy tắc, nằm ở nhóm "Thông báo khách". | PP-10, PP-02; G-04; F-07; GAP-07 | Should | Số ticket WISMO của đơn đã được báo trước so với đơn chưa báo: đo trong giai đoạn thử, chưa có baseline. Tỷ lệ thông báo sai (báo trễ nhưng đơn đúng hạn): giới hạn đề xuất chốt ở T14 (R-03). Phụ thuộc BR-014 |
 | BR-014 | Atlas must only send proactive customer notifications on a legal basis approved by Legal / DPO, using the minimum personal data, and must be able to show what was sent and to whom. | LGPD hạn chế thông báo và chia sẻ dữ liệu khách cho carrier (F-11, R-04); căn cứ pháp lý chưa xác nhận (OQ-06). | PP-10; G-04; F-11; GAP-07 | Must (điều kiện bật BR-013) | Có văn bản phê duyệt của Legal / DPO trước khi bật thông báo; 100% thông báo có nhật ký gửi. Không có BR-013 nào được bật khi BR-014 chưa thỏa |
+| BR-021 | Atlas must be able to let a customer whose first delivery attempt failed choose a new delivery date through a secure personal link, within the maximum number of delivery attempts, without contacting Customer Service. | CR-001 (Customer Service Lead, SIMULATED): dữ liệu giả lập cho thấy 2.68% lô thất bại lần đầu, cao nhất ở Northeast 6.03% và North 5.56%; ticket WISMO / 100 lô là 13.17 khi có lần giao thất bại so với 5.18 khi không (SIMULATED, src: `deliverables/11-change/cr001_evidence.csv`). Phần ticket tăng thêm chỉ khoảng 3.6% trong 5,755 WISMO và đã lẫn hiệu ứng trễ (khi tách theo lô trễ, lần thất bại không tăng WISMO) nên lợi ích trần thấp; CCB hoãn sang R2 (D-057). | PP-01, PP-02; G-04; CR-001 | Should (R2) | Trong R2: tỷ lệ lô thất bại lần đầu có khách đổi lịch qua link (mục tiêu đặt khi kích hoạt R2); ticket WISMO / 100 lô có lần giao thất bại giảm từ 13.17 (SIMULATED) về gần 5.18; 0 lần giao thứ 3 không phép (BRL-004) |
 
 ### Carrier Performance
 
@@ -175,7 +177,7 @@ Quy ước. **Priority** theo MoSCoW và kế thừa từ GAP-REG-001 (Must là 
 | BR-019 | Atlas must be able to see, per lane, the gap between the promised delivery date and the actual delivery time (including the slow tail), as input for the business decision on promise dates. | Ngày hứa trung vị 23.23 ngày so với thực tế 10.22 ngày, nhưng p90 thực tế Northeast 33.11 ngày so với ngày hứa 30.19 ngày (thật, src: `05_promise_buffer.sql`); trung vị che đuôi. Quyết định đổi ngày hứa ngoài Phase 1. | PP-07, PP-05; G-02; F-13; GAP-09 | Could | Có báo cáo khoảng đệm theo lane hằng quý; không có mục tiêu thay đổi ngày hứa (quyết định của COO và Vận tải) |
 | BR-020 | Atlas must use one agreed definition of "late delivery" and of each reported KPI across all reports and all teams. | Trễ có thể tính ở mức timestamp hoặc mức ngày và cho kết quả khác nhau; định nghĩa thống nhất là D-006 (trễ khi ngày giao thực tế lớn hơn ngày dự kiến, cấp ngày, trên đơn đã giao). Data Analyst và COO cần cùng một số. | PP-04, PP-05; G-01; F-15; GAP-06 | Must | Một từ điển KPI được SH-01 và SH-09 phê duyệt (KPI-xx ở T14); 0 báo cáo dùng định nghĩa khác |
 
-**Tổng kết ưu tiên:** Must: BR-001, 002, 003, 006, 009, 010, 012, 014, 018, 020 (10); Should: BR-004, 007, 008, 011, 013, 015, 016 (7); Could: BR-005, 017, 019 (3). Ưu tiên Must trùng với các GAP Must (GAP-01, 02, 03, 05, 06, 12) cộng BR-014 (điều kiện pháp lý) và BR-020 (định nghĩa KPI).
+**Tổng kết ưu tiên:** Must: BR-001, 002, 003, 006, 009, 010, 012, 014, 018, 020 (10); Should: BR-004, 007, 008, 011, 013, 015, 016, 021 (8); Could: BR-005, 017, 019 (3). Ưu tiên Must trùng với các GAP Must (GAP-01, 02, 03, 05, 06, 12) cộng BR-014 (điều kiện pháp lý) và BR-020 (định nghĩa KPI).
 
 ## Business Rules Summary
 
@@ -260,6 +262,7 @@ Bảng nối BR với KPI. **KPI-xx được định nghĩa ở T14** (`kpi-defi
 | BR-016 | Tỷ lệ cảnh báo carrier có phản hồi ghi nhận; số tranh chấp scorecard | Chưa đo | 100% (đề xuất); số tranh chấp theo dõi | Phỏng vấn INT-04 | Đề xuất |
 | BR-017 | Chi phí trễ hằng năm (một báo cáo) | R$ 156,286.62 (SIMULATED) | Số được Finance xác nhận | `cost_of_problem.csv` | Đề xuất |
 | BR-019 | Khoảng cách p90 thực tế so với ngày hứa theo lane | Northeast 33.11 so với 30.19 ngày (thật) | Theo dõi | `05_promise_buffer.sql` | Chưa có |
+| BR-021 | Tỷ lệ lô thất bại lần đầu được khách đổi lịch qua link; WISMO / 100 lô có lần giao thất bại | WISMO 13.17 trên 100 lô có lần giao thất bại, 5.18 trên 100 lô không có (SIMULATED) | Mục tiêu đặt khi kích hoạt R2 | `deliverables/11-change/cr001_evidence.csv` | Đề xuất (CR-001) |
 
 Chỉ số kéo theo (không phải mục tiêu): tỷ lệ review 1 đến 2 sao 13.37% (cửa sổ 2018-01..08), kỳ vọng 12.24% nếu G-01 đạt ở kịch bản base (src: CHARTER-001, `baseline_metrics.csv`).
 

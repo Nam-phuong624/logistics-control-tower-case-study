@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("BA_ROOT", Path(__file__).resolve().parents[2]))
 OUT = Path(os.environ.get("BACKLOG_OUT", ROOT / "deliverables" / "08-delivery"))
 PTS = {"S": 1, "M": 3, "L": 5}
+CR_STATUS = {"US-034": "Deferred (CR-001)"}  # CR-001: customer self-service rescheduling, CCB decision 2027-03-19
 PRIO = {"Must": "Highest", "Should": "High", "Could": "Medium"}
 
 
@@ -100,10 +101,10 @@ def main():
     pr = parse_prio(read("deliverables/06-requirements/prioritization.md"))
     fr = parse_fr(read("deliverables/07-design/srs.md"))
     brpp = parse_br_pp(read("deliverables/06-requirements/brd.md"))
-    assert len(us) == 33 and len(pr) == 33 and len(eps) == 7, (len(us), len(pr), len(eps))
+    assert len(us) == 34 and len(pr) == 34 and len(eps) == 7, (len(us), len(pr), len(eps))
     missing = [u for u in us if not fr.get(u)]
     assert not missing, ("no FR for", missing)
-    assert len(brpp) == 20, len(brpp)
+    assert len(brpp) == 21, len(brpp)
 
     rows = []
     epic_id = {}
@@ -167,6 +168,8 @@ def main():
     for uid, s in us.items():
         p = pr[uid]
         status = "Approved" if (p["moscow"] == "Must" or release_of(p["rel"]) in ("R1", "R1-stretch")) else "Deferred"
+        if uid in CR_STATUS:  # T16: change requests recorded in the RTM Status column
+            status = CR_STATUS[uid]
         pps = []
         for b in s["br"]:
             for x in brpp[b]:

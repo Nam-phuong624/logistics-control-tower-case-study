@@ -1,0 +1,27 @@
+metric,group,value,basis
+pct_failed_first_attempt,ALL,2.68,2619 of 97885 delivered or returned shipments
+pct_failed_first_attempt,Central-West,2.94,168 of 5709 delivered or returned shipments
+pct_failed_first_attempt,North,5.56,101 of 1818 delivered or returned shipments
+pct_failed_first_attempt,Northeast,6.03,551 of 9136 delivered or returned shipments
+pct_failed_first_attempt,South,1.94,272 of 14023 delivered or returned shipments
+pct_failed_first_attempt,Southeast,2.27,1527 of 67199 delivered or returned shipments
+wismo_tickets_per_100_shipments,no failed attempt,5.18,4934 WISMO tickets on 95266 shipments
+wismo_tickets_per_100_shipments,with failed attempt,13.17,345 WISMO tickets on 2619 shipments
+wismo_tickets_total_all_shipments,all,5755,all WISMO tickets in syn.support_ticket (including lost and in-transit shipments)
+wismo_per_100_shipments_by_region,"Central-West, no failed attempt",5.07,281 WISMO tickets on 5541 shipments
+wismo_per_100_shipments_by_region,"Central-West, with failed attempt",10.71,18 WISMO tickets on 168 shipments
+wismo_per_100_shipments_by_region,"North, no failed attempt",5.71,98 WISMO tickets on 1717 shipments
+wismo_per_100_shipments_by_region,"North, with failed attempt",11.88,12 WISMO tickets on 101 shipments
+wismo_per_100_shipments_by_region,"Northeast, no failed attempt",6.91,593 WISMO tickets on 8585 shipments
+wismo_per_100_shipments_by_region,"Northeast, with failed attempt",20.15,111 WISMO tickets on 551 shipments
+wismo_per_100_shipments_by_region,"South, no failed attempt",5.16,710 WISMO tickets on 13751 shipments
+wismo_per_100_shipments_by_region,"South, with failed attempt",11.76,32 WISMO tickets on 272 shipments
+wismo_per_100_shipments_by_region,"Southeast, no failed attempt",4.95,3252 WISMO tickets on 65672 shipments
+wismo_per_100_shipments_by_region,"Southeast, with failed attempt",11.26,172 WISMO tickets on 1527 shipments
+wismo_per_100_shipments_by_lateness,"on time, no failed attempt",3.0,2686 WISMO tickets on 89475 shipments
+wismo_per_100_shipments_by_lateness,"on time, with failed attempt",2.52,47 WISMO tickets on 1864 shipments
+wismo_per_100_shipments_by_lateness,"late, no failed attempt",38.82,2248 WISMO tickets on 5791 shipments
+wismo_per_100_shipments_by_lateness,"late, with failed attempt",39.47,298 WISMO tickets on 755 shipments
+failed_attempt_shipments_also_late,all,755,failed-attempt shipments that are also late (is_late)
+days_from_first_failed_attempt_to_delivery_median,all,3.78,2619 shipments delivered after a failed attempt
+days_from_first_failed_attempt_to_delivery_p90,all,11.6,2619 shipments delivered after a failed attempt

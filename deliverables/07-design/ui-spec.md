@@ -1,10 +1,10 @@
 ---
 id: UI-001
 title: UI Specification
-version: 1.1
+version: 1.2
 status: Draft
 author: Lead BA
-date: 2027-02-22
+date: 2027-03-19
 related: [US-DOC-001, UC-DOC-001, PER-001, SRS-001, DD-001, BRL-DOC-001, UF-001]
 ---
 
@@ -16,7 +16,7 @@ related: [US-DOC-001, UC-DOC-001, PER-001, SRS-001, DD-001, BRL-DOC-001, UF-001]
 
 | SCR | Màn hình | Mục đích | Persona | US |
 |---|---|---|---|---|
-| SCR-01 | Control Tower overview | Thấy tình trạng mạng lưới: tỷ lệ trễ so với trần, AT_RISK, exception, dữ liệu carrier cũ | COO (Ricardo), Operator (Gabriel), Hub Ops Manager (Paulo) | US-009, US-010, US-014, US-017 |
+| SCR-01 | Control Tower overview | Thấy tình trạng mạng lưới: tỷ lệ trễ so với trần, AT_RISK, exception, dữ liệu carrier cũ | COO (Ricardo), Operator (Gabriel), Hub Ops Manager (Paulo) | US-009, US-010, US-013, US-014, US-017 |
 | SCR-02 | Shipment search and list | Tìm lô theo mã đơn hoặc vận đơn | CS (Larissa) | US-002, US-020 |
 | SCR-03 | Shipment detail and timeline | Xem trạng thái, trạng thái SLA, dòng thời gian | CS (Larissa), Operator (Gabriel) | US-001, US-011, US-020 |
 | SCR-04 | Exception queue | Danh sách exception xếp theo ưu tiên, owner, hạn | Operator (Gabriel), Hub Ops Manager (Paulo) | US-014, US-015, US-016, US-017 |
@@ -43,6 +43,7 @@ related: [US-DOC-001, UC-DOC-001, PER-001, SRS-001, DD-001, BRL-DOC-001, UF-001]
 | US-009, US-010 | SCR-01 (thẻ tỷ lệ MTD, cảnh báo); cảnh báo gửi qua kênh thông báo nội bộ |
 | US-014, US-015 | SCR-04, SCR-05 |
 | US-016 | Việc tạo exception NO_SCAN là xử lý hệ thống; kết quả hiển thị ở SCR-04 |
+| US-013 | SCR-01 (liên kết "Open playbook", bản ghi quyết định và nút "Record decision" với lý do bắt buộc; thêm ở v1.2 để sửa DEF-003) |
 | US-017 | Leo thang là xử lý hệ thống; banner ở SCR-01 và cột ở SCR-04 |
 | US-018 | SCR-05 |
 | US-020 | SCR-02, SCR-03 |
@@ -63,6 +64,7 @@ Cột **Source** là `entity.field` trong DD-001 (`data-dictionary.md`); **Edita
 | SCR-01 | Tỷ lệ trễ theo tháng mua | float | KPI tính từ shipment | `0.00%`, vượt 8.0% có nhãn | Sys | BRL-011 |
 | SCR-01 | Số lô AT_RISK | int | sla_status_snapshot.sla_status | số nguyên | Sys | BRL-002 |
 | SCR-01 | Số exception mở theo P1, P2, P3 | int | exception.priority, exception.status | `a / b / c` | Sys | BRL-005 |
+| SCR-01 | Quyết định playbook (hành động, lý do, người quyết định, thời điểm) | enum, string, string, datetime | playbook_decision.action, playbook_decision.reason (FR-014) | Hành động thuộc 4 giá trị của API; lý do bắt buộc; một quyết định cho mỗi cảnh báo | Y | BRL-011 |
 | SCR-01 | Dữ liệu carrier cũ | string | tracking_event.received_at theo carrier | "C04 không có sự kiện 41 phút" (theo NFR-015) | Sys | n/a |
 | SCR-02 | Mã đơn hoặc vận đơn | string | shipment.order_id | tối đa 64 ký tự, bỏ khoảng trắng | Y | n/a |
 | SCR-02 | Mã vận đơn của carrier | string | shipment.carrier_tracking_ref | tối đa 64 ký tự; tìm theo mã này hoặc mã đơn (D-049) | Y | n/a |

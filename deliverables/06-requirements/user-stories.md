@@ -1,10 +1,10 @@
 ---
 id: US-DOC-001
 title: Epics and User Stories
-version: 1.0
+version: 1.1
 status: Draft
 author: Lead BA
-date: 2027-02-08
+date: 2027-03-19
 related: [BRD-001, UC-DOC-001, BRL-DOC-001, NFR-DOC-001, PER-001, TOBE-001]
 ---
 
@@ -19,7 +19,7 @@ related: [BRD-001, UC-DOC-001, BRL-DOC-001, NFR-DOC-001, PER-001, TOBE-001]
 | EP-01 | Shipment Visibility | Một dòng thời gian chuẩn hóa cho mỗi lô, tiếp nhận từ mọi carrier, theo dõi bàn giao seller | BR-001..BR-005 |
 | EP-02 | SLA Risk | Trần tháng, cờ rủi ro SLA, playbook cao điểm | BR-006..BR-008 |
 | EP-03 | Exception Management | Danh sách exception có owner và hạn, thẩm quyền, giao lại và hoàn hàng | BR-009..BR-011 |
-| EP-04 | Customer Communication | WISMO một nơi, thông báo chủ động hai mức, tuân thủ LGPD | BR-012..BR-014 |
+| EP-04 | Customer Communication | WISMO một nơi, thông báo chủ động hai mức, tuân thủ LGPD | BR-012..BR-014, BR-021 |
 | EP-05 | Carrier Performance | Scorecard công bằng, cảnh báo trước chế tài, báo cáo chi phí trễ | BR-015..BR-017 |
 | EP-06 | Reporting and KPI | Báo cáo hai tầng, khoảng đệm ngày hứa, định nghĩa KPI chung | BR-018..BR-020 |
 | EP-07 | Platform Administration | Cấu hình quy tắc, kiểm toán và phân quyền | BR-007, BR-009, BR-010, BR-013, BR-014 |
@@ -196,6 +196,14 @@ related: [BRD-001, UC-DOC-001, BRL-DOC-001, NFR-DOC-001, PER-001, TOBE-001]
 - **AC-1:** **Given** chưa có phê duyệt pháp lý, **When** điều kiện thông báo xảy ra, **Then** hệ thống không gửi và ghi nhật ký "bị chặn do chưa có căn cứ pháp lý".
 - **AC-2:** **Given** thông báo đã gửi, **When** Legal tra cứu nhật ký, **Then** nhật ký hiển thị nội dung, kênh, thời điểm, mã lô và mức, và 100% thông báo trong kỳ có bản ghi (NFR-009).
 
+### US-034 Khách tự đổi lịch giao qua link tracking
+**Story:** As an End Customer (Mariana), I want to choose a new delivery date through a link after my first delivery attempt failed, so that I do not need to call Customer Service. *(Thêm theo CR-001; MoSCoW Should, phát hành R2.)*
+**Traces to:** BR-021 | **Size:** L | **UC:** UC-04
+- **AC-1:** **Given** lô có lần giao thất bại đầu tiên và Legal đã phê duyệt căn cứ pháp lý cho tin nhắn có link (BRL-019), **When** hệ thống gửi thông báo, **Then** Mariana nhận một link chứa token riêng cho lô, nội dung chỉ gồm các trường của BRL-019 cùng link, trong khung 08:00 đến 21:00 (BRL-009).
+- **AC-2:** **Given** Mariana mở link còn hạn của lô đã thất bại một lần, **When** chọn một ngày trong 3 ngày làm việc kế tiếp, **Then** hệ thống ghi yêu cầu là lần giao tiếp theo (BRL-021, BRL-004), hiển thị yêu cầu trên exception cho Operator xác nhận với carrier và cho Mariana thấy "đã nhận yêu cầu, chờ xác nhận".
+- **AC-3:** **Given** lô đã thất bại 2 lần, **When** Mariana mở link, **Then** hệ thống không cho chọn ngày, hiển thị hướng dẫn liên hệ Customer Service và không tạo lần giao thứ 3 (BRL-004).
+- **AC-4:** **Given** link đã quá 72 giờ hoặc đã dùng, **When** mở link, **Then** trang báo hết hạn, không hiển thị dữ liệu của lô và ghi nhật ký lần truy cập (NFR-016).
+
 ## EP-05 Carrier Performance
 
 ### US-025 Scorecard theo bang kèm số mẫu
@@ -282,5 +290,6 @@ related: [BRD-001, UC-DOC-001, BRL-DOC-001, NFR-DOC-001, PER-001, TOBE-001]
 | BR-018 | US-029 |
 | BR-019 | US-030 |
 | BR-020 | US-031 |
+| BR-021 | US-034 |
 
-Tổng: 33 story, 7 epic; mọi BR (BR-001..BR-020) có ít nhất một story.
+Tổng: 34 story (US-034 thêm theo CR-001), 7 epic; mọi BR (BR-001..BR-021) có ít nhất một story.

@@ -1,10 +1,10 @@
 ---
 id: BRL-DOC-001
 title: Business Rules Catalogue
-version: 1.1
+version: 1.2
 status: Draft
 author: Lead BA
-date: 2027-02-08
+date: 2027-03-19
 related: [BRD-001, TOBE-001, AR-001, RACI-001, ELS-001, DEC-LOG]
 ---
 
@@ -12,7 +12,7 @@ related: [BRD-001, TOBE-001, AR-001, RACI-001, ELS-001, DEC-LOG]
 
 > **SIMULATED / giả định:** các tham số đánh dấu *(giả định)* là giả định của BA chưa được Atlas xác nhận; chúng được ghi trong D-044 và phải được hiệu chỉnh bằng dữ liệu thật hoặc xác nhận của chủ sở hữu. Tham số lấy từ dữ liệu thật ghi *(thật)*, từ lớp giả lập ghi *(SIMULATED)* kèm nguồn. Lớp sự kiện giả lập có khoảng cách giữa các sự kiện được nội suy (D-025), nên ngưỡng rút ra từ đó chỉ là điểm khởi đầu, không phải bằng chứng vận hành.
 
-Tài liệu này **định nghĩa** BRL-001..BRL-020 (một ID chỉ định nghĩa ở một file). BR là upstream (BRD-001). Các số liệu tham số tính bằng `src/analysis/nfr_sizing.py` (kết quả: `deliverables/06-requirements/params/`).
+Tài liệu này **định nghĩa** BRL-001..BRL-021 (một ID chỉ định nghĩa ở một file). BR là upstream (BRD-001). Các số liệu tham số tính bằng `src/analysis/nfr_sizing.py` (kết quả: `deliverables/06-requirements/params/`).
 
 ## Business Rules
 
@@ -40,6 +40,7 @@ Loại: **computation** (công thức), **constraint** (ràng buộc bắt buộ
 | BRL-018 | **Mốc bắt đầu SLA** của đơn thanh toán bằng boleto là thời điểm **thanh toán được duyệt** (`order_approved_at`), không phải lúc tạo đơn. Mặc định tạm thời cho tới khi OQ-04 được trả lời. | constraint | Mốc: order_approved_at | OQ-04 (mở); D-044 | BR-006, BR-007 |
 | BRL-019 | Thông báo chủ động chỉ được gửi khi **Legal / DPO đã phê duyệt căn cứ pháp lý**; nội dung chỉ gồm tên gọi, mã đơn, trạng thái và ngày dự kiến mới; không gửi dữ liệu cá nhân khác và không chia sẻ dữ liệu khách cho carrier ngoài mức cần để giao hàng. Mọi thông báo được ghi nhật ký. | constraint | Danh sách trường nội dung | F-11, R-04, OQ-06 (mở) | BR-014, BR-013 |
 | BRL-020 | Hệ thống **không tự thay đổi ngày giao hứa** cho khách; ngày hứa chỉ được đổi theo quyết định của COO và Vận tải. Báo cáo khoảng đệm theo lane chỉ cung cấp đầu vào. | constraint | Không áp dụng | C-05; OQ-02; D-038 | BR-019 |
+| BRL-021 | **Đổi lịch giao tự phục vụ:** khách chỉ được đổi lịch qua link riêng **một lần cho mỗi lần giao thất bại**; yêu cầu đổi lịch được tính là **lần giao tiếp theo** theo BRL-004 (lô đã thất bại 2 lần thì không được đổi). Link hết hạn sau **72 giờ**. Ngày chọn nằm trong **3 ngày làm việc** kế tiếp theo lịch BRL-013 và chỉ được hiển thị là "đã xếp" sau khi Operator xác nhận với carrier. Tin nhắn chứa link là thông báo chủ động và chịu cổng pháp lý BRL-019. | constraint | Hạn link 72 giờ; cửa sổ 3 ngày làm việc | **Giả định thiết kế (SIMULATED), CR-001, D-057**; chưa kiểm với carrier thật (OQ-03) | BR-021 |
 
 ### Ngưỡng không có sự kiện theo giai đoạn (BRL-003)
 
@@ -118,6 +119,7 @@ Tháng spike của G-01 (D-011, charter) được tính theo **tháng mua** củ
 | BR-018 | BRL-001, BRL-011 |
 | BR-019 | BRL-020 |
 | BR-020 | BRL-001, BRL-012 |
+| BR-021 | BRL-004, BRL-009, BRL-013, BRL-019, BRL-021 |
 
 ## Open parameters
 

@@ -1,10 +1,10 @@
 ---
 id: REL-001
 title: Release Plan and Sprint Plan
-version: 1.1
+version: 1.2
 status: Draft
 author: Lead BA
-date: 2027-02-12
+date: 2027-03-19
 related: [PRIO-001, US-DOC-001, BRD-001, SRS-001, CHARTER-001, BACKLOG-001, RTM-001]
 ---
 
@@ -18,10 +18,10 @@ related: [PRIO-001, US-DOC-001, BRD-001, SRS-001, CHARTER-001, BACKLOG-001, RTM-
 |---|---|---|---|---|---|
 | **R1 (MVP)** | Toàn bộ Must (18 story, 48 điểm) cộng US-013 (playbook, tài liệu Phase 1a, 1 điểm) | 19 | 49 | Go-live 2027-03-29 | Cổng tuần 6 chọn OPT-C cho các story cần công cụ (D-042); nếu chỉ OPT-A thì xem mục Rủi ro |
 | **R1.1** (R1 stretch) | Cờ AT_RISK, thông báo chủ động hai mức, cấu hình quy tắc: US-011, 012, 021, 022, 023, 032 | 6 | 22 | Sprint 7 và 8 sau go-live, sớm nhất 2027-04-12 | Phê duyệt Legal / DPO (DEP-3, SPIKE-02) và kết quả SPIKE-03 |
-| **R2** | Đo thời gian chờ hub, ghi nhận từng lần giao, scorecard carrier công bằng và cảnh báo trước chế tài: US-007, 019, 025, 026, 027 | 5 | 17 | Từ Q2 2027, sau khi R1 chạy ổn định | Finance và Carrier Manager duyệt quy trình (BRL-015) |
+| **R2** | Đo thời gian chờ hub, ghi nhận từng lần giao, scorecard carrier công bằng, cảnh báo trước chế tài và khách tự đổi lịch giao (CR-001): US-007, 019, 025, 026, 027, 034 | 6 | 22 | Từ Q2 2027, sau khi R1 chạy ổn định | Finance và Carrier Manager duyệt quy trình (BRL-015); US-034 cần thêm phê duyệt Legal / DPO cho tin nhắn có link (DEP-3, BRL-019) |
 | **Backlog** | Could: cờ dữ liệu sai thứ tự hiển thị, báo cáo chi phí trễ hợp nhất, báo cáo khoảng đệm ngày hứa: US-008, 028, 030 | 3 | 7 | Chưa lên lịch | Xem lại sau 3 tháng |
 
-Tổng 33 story, 95 điểm (49 + 22 + 17 + 7). Won't (6 hạng mục, PRIO-001) không có trong backlog.
+Tổng 34 story, 100 điểm (49 + 22 + 22 + 7; US-034 thêm theo CR-001). Won't (6 hạng mục, PRIO-001) không có trong backlog.
 
 **Vì sao R1 stretch thành R1.1.** PRIO-001 v1.0 gọi các story này là "R1 stretch" (làm nếu còn năng lực); PRIO-001 v1.1 đã đổi cột Release thành R1.1 (ghi ở `change-log.md`). Kế hoạch dưới đây không còn năng lực: Sprint 4 còn 6 điểm trống nhưng US-011 (5 điểm) cần sự kiện và dòng thời gian của US-003 đến US-005 xong trước, Sprint 5 chỉ còn 2 điểm, Sprint 6 dành cho UAT và sửa lỗi (không thêm story). Vì vậy các story stretch được lên lịch thành R1.1 thay vì hứa trong R1 (D-053). Thông báo chủ động còn bị chặn bởi căn cứ pháp lý (DEP-3) nên dù có năng lực cũng chưa bật được.
 
@@ -37,7 +37,7 @@ gantt
     Go-live R1                          :milestone, m1, 2027-03-29, 0d
     section Sau go-live
     R1.1 (22 điểm, chờ DEP-3)           :r11, 2027-04-12, 28d
-    R2 (17 điểm)                        :r2, 2027-05-10, 28d
+    R2 (22 điểm)                        :r2, 2027-05-10, 28d
 ```
 
 ## Sprint Plan

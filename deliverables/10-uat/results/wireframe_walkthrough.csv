@@ -13,5 +13,5 @@ TC-030,SCR-12,3,,True
 TC-031,SCR-13,3,,True
 TC-032,SCR-13,2,,True
 TC-033,SCR-07,3,,True
-TC-034,SCR-01,1,SCR-01: playbook,False
+TC-034,SCR-01,1,,True
 TC-035,SCR-12,1,,True

@@ -6,7 +6,7 @@ Traces: BR-006..BR-008","Highest","EP-02","Phase1","","","",""
 "3","Epic","[EP-03] Exception Management","[EP-03] Exception Management","Danh sách exception có owner và hạn, thẩm quyền, giao lại và hoàn hàng
 Traces: BR-009..BR-011","Highest","EP-03","Phase1","","","",""
 "4","Epic","[EP-04] Customer Communication","[EP-04] Customer Communication","WISMO một nơi, thông báo chủ động hai mức, tuân thủ LGPD
-Traces: BR-012..BR-014","Highest","EP-04","Phase1","","","",""
+Traces: BR-012..BR-014, BR-021","Highest","EP-04","Phase1","","","",""
 "5","Epic","[EP-05] Carrier Performance","[EP-05] Carrier Performance","Scorecard công bằng, cảnh báo trước chế tài, báo cáo chi phí trễ
 Traces: BR-015..BR-017","High","EP-05","Phase1","","","",""
 "6","Epic","[EP-06] Reporting and KPI","[EP-06] Reporting and KPI","Báo cáo hai tầng, khoảng đệm ngày hứa, định nghĩa KPI chung
@@ -364,7 +364,26 @@ AC-2: Given thông báo đã gửi,
 Traces: BR-014, FR-023, UC-04
 MoSCoW: Must. Plan: R1, Sprint 5
 Personas and carriers are SIMULATED (fictional).","Highest","R1","Must","EP-04","Sprint-5","4","3"
-"32","Story","[US-025] Scorecard theo bang kèm số mẫu","","User story: As a Carrier Relationship Manager (Renata), I want a scorecard that compares carriers within the same destination state with sample sizes, so that comparisons are fair.
+"32","Story","[US-034] Khách tự đổi lịch giao qua link tracking","","User story: As an End Customer (Mariana), I want to choose a new delivery date through a link after my first delivery attempt failed, so that I do not need to call Customer Service. *(Thêm theo CR-001; MoSCoW Should, phát hành R2.)*
+
+Acceptance criteria (Gherkin):
+AC-1: Given lô có lần giao thất bại đầu tiên và Legal đã phê duyệt căn cứ pháp lý cho tin nhắn có link (BRL-019),
+  When hệ thống gửi thông báo,
+  Then Mariana nhận một link chứa token riêng cho lô, nội dung chỉ gồm các trường của BRL-019 cùng link, trong khung 08:00 đến 21:00 (BRL-009).
+AC-2: Given Mariana mở link còn hạn của lô đã thất bại một lần,
+  When chọn một ngày trong 3 ngày làm việc kế tiếp,
+  Then hệ thống ghi yêu cầu là lần giao tiếp theo (BRL-021, BRL-004), hiển thị yêu cầu trên exception cho Operator xác nhận với carrier và cho Mariana thấy ""đã nhận yêu cầu, chờ xác nhận"".
+AC-3: Given lô đã thất bại 2 lần,
+  When Mariana mở link,
+  Then hệ thống không cho chọn ngày, hiển thị hướng dẫn liên hệ Customer Service và không tạo lần giao thứ 3 (BRL-004).
+AC-4: Given link đã quá 72 giờ hoặc đã dùng,
+  When mở link,
+  Then trang báo hết hạn, không hiển thị dữ liệu của lô và ghi nhật ký lần truy cập (NFR-016).
+
+Traces: BR-021, FR-038, FR-039, UC-04
+MoSCoW: Should. Plan: R2 (CR-001, hoãn)
+Personas and carriers are SIMULATED (fictional).","High","R2","Should","EP-04","","4","5"
+"33","Story","[US-025] Scorecard theo bang kèm số mẫu","","User story: As a Carrier Relationship Manager (Renata), I want a scorecard that compares carriers within the same destination state with sample sizes, so that comparisons are fair.
 
 Acceptance criteria (Gherkin):
 AC-1: Given hai carrier cùng giao vào một bang với ít nhất 30 lô mỗi carrier,
@@ -377,7 +396,7 @@ AC-2: Given một ô carrier và bang có 12 lô,
 Traces: BR-015, FR-025, UC-05
 MoSCoW: Should. Plan: R2
 Personas and carriers are SIMULATED (fictional).","High","R2","Should","EP-05","","5","5"
-"33","Story","[US-026] Cảnh báo carrier kèm bằng chứng","","User story: As a Carrier Relationship Manager (Renata), I want to send a warning with the shipment timelines as evidence, so that the carrier can respond before any penalty.
+"34","Story","[US-026] Cảnh báo carrier kèm bằng chứng","","User story: As a Carrier Relationship Manager (Renata), I want to send a warning with the shipment timelines as evidence, so that the carrier can respond before any penalty.
 
 Acceptance criteria (Gherkin):
 AC-1: Given Renata chọn carrier và kỳ,
@@ -390,7 +409,7 @@ AC-2: Given cảnh báo đã gửi,
 Traces: BR-016, FR-026, FR-027, UC-05
 MoSCoW: Should. Plan: R2
 Personas and carriers are SIMULATED (fictional).","High","R2","Should","EP-05","","5","3"
-"34","Story","[US-027] Carrier phản hồi và Finance phê duyệt","","User story: As a Partner Carrier representative (SH-10), I want to see the evidence for a warning and respond to it, so that I can dispute data that is wrong.
+"35","Story","[US-027] Carrier phản hồi và Finance phê duyệt","","User story: As a Partner Carrier representative (SH-10), I want to see the evidence for a warning and respond to it, so that I can dispute data that is wrong.
 
 Acceptance criteria (Gherkin):
 AC-1: Given carrier nhận cảnh báo,
@@ -403,7 +422,7 @@ AC-2: Given Renata đề xuất chế tài,
 Traces: BR-016, FR-026, FR-027, UC-05
 MoSCoW: Should. Plan: R2
 Personas and carriers are SIMULATED (fictional).","High","R2","Should","EP-05","","5","3"
-"35","Story","[US-028] Báo cáo chi phí trễ","","User story: As the Finance Controller (Marcos), I want late-delivery cost in one report, so that I can compare it with the cost of the solution.
+"36","Story","[US-028] Báo cáo chi phí trễ","","User story: As the Finance Controller (Marcos), I want late-delivery cost in one report, so that I can compare it with the cost of the solution.
 
 Acceptance criteria (Gherkin):
 AC-1: Given kỳ báo cáo quý,
@@ -416,7 +435,7 @@ AC-2: Given có số phạt SLA từ hợp đồng,
 Traces: BR-017, FR-033, UC-05
 MoSCoW: Could. Plan: Backlog
 Personas and carriers are SIMULATED (fictional).","Medium","Backlog","Could","EP-05","","5","3"
-"36","Story","[US-029] Báo cáo lane có tỷ lệ và số lượng","","User story: As the Head of Transportation (Fernanda), I want a lane view showing both late rate and late order count, split between peak and other months, so that a high rate on a small lane is not mistaken for a large problem.
+"37","Story","[US-029] Báo cáo lane có tỷ lệ và số lượng","","User story: As the Head of Transportation (Fernanda), I want a lane view showing both late rate and late order count, split between peak and other months, so that a high rate on a small lane is not mistaken for a large problem.
 
 Acceptance criteria (Gherkin):
 AC-1: Given dữ liệu theo bang,
@@ -429,7 +448,7 @@ AC-2: Given bang có dưới 30 đơn trong kỳ,
 Traces: BR-018, FR-028, UC-09
 MoSCoW: Must. Plan: R1, Sprint 5
 Personas and carriers are SIMULATED (fictional).","Highest","R1","Must","EP-06","Sprint-5","6","3"
-"37","Story","[US-030] Báo cáo khoảng đệm ngày hứa","","User story: As the Head of Transportation (Fernanda), I want the gap between promised date and actual delivery time per lane, including the slow tail, so that I can decide on promise dates with evidence.
+"38","Story","[US-030] Báo cáo khoảng đệm ngày hứa","","User story: As the Head of Transportation (Fernanda), I want the gap between promised date and actual delivery time per lane, including the slow tail, so that I can decide on promise dates with evidence.
 
 Acceptance criteria (Gherkin):
 AC-1: Given dữ liệu giao hàng của quý,
@@ -442,7 +461,7 @@ AC-2: Given báo cáo,
 Traces: BR-019, FR-032, UC-09
 MoSCoW: Could. Plan: Backlog
 Personas and carriers are SIMULATED (fictional).","Medium","Backlog","Could","EP-06","","6","3"
-"38","Story","[US-031] Từ điển KPI dùng chung","","User story: As a Data Analyst (Lucas), I want one KPI dictionary with the agreed definition of ""late"", so that every report gives the same number.
+"39","Story","[US-031] Từ điển KPI dùng chung","","User story: As a Data Analyst (Lucas), I want one KPI dictionary with the agreed definition of ""late"", so that every report gives the same number.
 
 Acceptance criteria (Gherkin):
 AC-1: Given bộ dữ liệu thử có tỷ lệ trễ tính độc lập theo BRL-001 là 7.73%,
@@ -458,7 +477,7 @@ AC-3: Given bộ dữ liệu thử có 3 lô có dấu thời gian sai thứ t�
 Traces: BR-020, FR-029, FR-006, no UC (data, KPI or security requirement, traced through FR)
 MoSCoW: Must. Plan: R1, Sprint 4
 Personas and carriers are SIMULATED (fictional).","Highest","R1","Must","EP-06","Sprint-4","6","1"
-"39","Story","[US-032] Cấu hình tham số quy tắc","","User story: As a System Administrator (SH-07), I want to change rule parameters with an approval and a log, so that thresholds can be tuned without code changes.
+"40","Story","[US-032] Cấu hình tham số quy tắc","","User story: As a System Administrator (SH-07), I want to change rule parameters with an approval and a log, so that thresholds can be tuned without code changes.
 
 Acceptance criteria (Gherkin):
 AC-1: Given Admin đổi ngưỡng N của PICKED_UP từ 72 sang 60 giờ,
@@ -474,7 +493,7 @@ AC-3: Given Admin chọn mô phỏng 30 ngày,
 Traces: BR-007, BR-009, BR-013, FR-036, UC-06
 MoSCoW: Should. Plan: R1.1, after go-live (release-plan.md, D-053)
 Personas and carriers are SIMULATED (fictional).","High","R1.1","Should","EP-07","","7","3"
-"40","Story","[US-033] Phân quyền và nhật ký kiểm toán","","User story: As a Legal / DPO (SH-13), I want role-based access and an immutable audit log, so that customer data and decisions can be audited.
+"41","Story","[US-033] Phân quyền và nhật ký kiểm toán","","User story: As a Legal / DPO (SH-13), I want role-based access and an immutable audit log, so that customer data and decisions can be audited.
 
 Acceptance criteria (Gherkin):
 AC-1: Given người dùng vai trò Executive,
@@ -487,9 +506,9 @@ AC-2: Given một hành động đổi trạng thái hoặc leo thang,
 Traces: BR-010, BR-014, FR-035, FR-036, no UC (data, KPI or security requirement, traced through FR)
 MoSCoW: Must. Plan: R1, Sprint 4
 Personas and carriers are SIMULATED (fictional).","Highest","R1","Must","EP-07","Sprint-4","7","3"
-"41","Task","[SPIKE-01] Kiểm kê kênh dữ liệu của từng carrier (API, CSV, email) và tần suất cập nhật","","Trả lời OQ-03 / DEP-1 trước khi chốt phạm vi US-003 đến US-005. Đầu ra: bảng carrier và kênh, ước lượng lại US-003 nếu cần.
+"42","Task","[SPIKE-01] Kiểm kê kênh dữ liệu của từng carrier (API, CSV, email) và tần suất cập nhật","","Trả lời OQ-03 / DEP-1 trước khi chốt phạm vi US-003 đến US-005. Đầu ra: bảng carrier và kênh, ước lượng lại US-003 nếu cần.
 Traces: BR-002, DEP-1","High","Spike","EP-01","Sprint-3","","1","2"
-"42","Task","[SPIKE-02] Xin phê duyệt căn cứ pháp lý LGPD của Legal / DPO cho thông báo chủ động","","Điều kiện bật US-021 đến US-023 (DEP-3, OQ-06). Đầu ra: văn bản phê duyệt hoặc từ chối kênh đầu tiên.
+"43","Task","[SPIKE-02] Xin phê duyệt căn cứ pháp lý LGPD của Legal / DPO cho thông báo chủ động","","Điều kiện bật US-021 đến US-023 (DEP-3, OQ-06). Đầu ra: văn bản phê duyệt hoặc từ chối kênh đầu tiên.
 Traces: BR-013, BR-014, DEP-3","High","Spike","EP-04","Sprint-3","","4","2"
-"43","Task","[SPIKE-03] Thử lại quy tắc cờ AT_RISK trên dữ liệu thật của Atlas khi có","","Đo recall và precision của BRL-002 trên dữ liệu thật (G-03 mới là giả thuyết). Đầu ra: số recall, precision, quyết định giữ hay đổi ngưỡng.
+"44","Task","[SPIKE-03] Thử lại quy tắc cờ AT_RISK trên dữ liệu thật của Atlas khi có","","Đo recall và precision của BRL-002 trên dữ liệu thật (G-03 mới là giả thuyết). Đầu ra: số recall, precision, quyết định giữ hay đổi ngưỡng.
 Traces: BR-007, BRL-002","High","Spike","EP-02","R1.1","","2","3"
