@@ -1,7 +1,7 @@
 ---
 id: PRIO-001
 title: Prioritisation (MoSCoW)
-version: 1.0
+version: 1.1
 status: Draft
 author: Lead BA
 date: 2027-02-08
@@ -28,8 +28,8 @@ related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-0
 | US-008 | EP-01 | BR-005 | L | S | **Could** | Backlog |
 | US-009 | EP-02 | BR-006 | H (G-01) | M | **Must** | R1, Sprint 5 |
 | US-010 | EP-02 | BR-006, BR-008 | H (G-01) | M | **Must** | R1, Sprint 5 |
-| US-011 | EP-02 | BR-007 | H (G-03), rủi ro khả thi | L | **Should** | R1 stretch, Sprint 5 |
-| US-012 | EP-02 | BR-007 | H (G-03) | M | **Should** | R1 stretch, Sprint 5 |
+| US-011 | EP-02 | BR-007 | H (G-03), rủi ro khả thi | L | **Should** | R1.1 (trước đây R1 stretch, D-053) |
+| US-012 | EP-02 | BR-007 | H (G-03) | M | **Should** | R1.1 (trước đây R1 stretch, D-053) |
 | US-013 | EP-02 | BR-008 | M (G-01, G-02) | S | **Should** | R1 (tài liệu, Phase 1a) |
 | US-014 | EP-03 | BR-009 | H (G-01) | M | **Must** | R1, Sprint 5 |
 | US-015 | EP-03 | BR-009 | H | S | **Must** | R1, Sprint 5 |
@@ -38,9 +38,9 @@ related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-0
 | US-018 | EP-03 | BR-010 | M | M | **Must** | R1, Sprint 5 |
 | US-019 | EP-03 | BR-011 | M | M | **Should** | R2 |
 | US-020 | EP-04 | BR-012 | H (G-04) | S | **Must** | R1, Sprint 5 |
-| US-021 | EP-04 | BR-013 | M (G-04) | L | **Should** | R1 stretch, sau DEP-3 |
-| US-022 | EP-04 | BR-013 | M (G-04) | M | **Should** | R1 stretch, sau DEP-3 |
-| US-023 | EP-04 | BR-013 | M | M | **Should** | R1 stretch, sau DEP-3 |
+| US-021 | EP-04 | BR-013 | M (G-04) | L | **Should** | R1.1 (trước đây R1 stretch, D-053) |
+| US-022 | EP-04 | BR-013 | M (G-04) | M | **Should** | R1.1 (trước đây R1 stretch, D-053) |
+| US-023 | EP-04 | BR-013 | M | M | **Should** | R1.1 (trước đây R1 stretch, D-053) |
 | US-024 | EP-04 | BR-014 | H (điều kiện pháp lý) | M | **Must** | R1, Sprint 5 |
 | US-025 | EP-05 | BR-015 | M | L | **Should** | R2 |
 | US-026 | EP-05 | BR-016 | M | M | **Should** | R2 |
@@ -49,7 +49,7 @@ related: [BRD-001, US-DOC-001, GAP-REG-001, OPT-ANALYSIS-001, ELS-001, CHARTER-0
 | US-029 | EP-06 | BR-018 | H (G-01, G-02) | M | **Must** | R1, Sprint 5 |
 | US-030 | EP-06 | BR-019 | L | M | **Could** | Backlog |
 | US-031 | EP-06 | BR-020 | H (D-006) | S | **Must** | R1, Sprint 4 |
-| US-032 | EP-07 | BR-007, BR-009, BR-013 | M | M | **Should** | R1 stretch |
+| US-032 | EP-07 | BR-007, BR-009, BR-013 | M | M | **Should** | R1.1 (trước đây R1 stretch, D-053) |
 | US-033 | EP-07 | BR-010, BR-014 | H (LGPD, kiểm toán) | M | **Must** | R1, Sprint 4 |
 
 ### Won't have (trong Phase 1)
