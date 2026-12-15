@@ -16,3 +16,17 @@ data/*.duckdb.wal
 Thumbs.db
 .claude/settings.local.json
 BLOCKED.md.bak
+
+# Công cụ chạy tự động và tài liệu nội bộ (không thuộc deliverable của dự án)
+CLAUDE.md
+GOAL.md
+HUONG-DAN.md
+config.env
+.claude/
+tasks/
+docs/00-critique-and-design.md
+evaluation/rubric.md
+scripts/check_task.py
+scripts/complete_task.sh
+scripts/progress.py
+scripts/setup_git.sh

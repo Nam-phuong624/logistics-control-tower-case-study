@@ -49,12 +49,9 @@ Ngoài ra: [decision-log.md](deliverables/00-project/decision-log.md) (57 quyế
 
 ```
 .
-├── CLAUDE.md, GOAL.md, HUONG-DAN.md   # quy trình chạy tự động & hướng dẫn
-├── config.env                         # identity git, remote, ngôn ngữ tài liệu
-├── docs/                              # scenario, conventions, phản biện thiết kế
-├── tasks/                             # manifest + đặc tả task T00–T17, progress.json
-├── scripts/                           # check_task, trace_check, progress, fetch_data...
-├── evaluation/                        # rubric, reports của ba-reviewer, final-review
+├── docs/                              # scenario và quy ước tài liệu
+├── scripts/                           # setup_env, fetch_data, trace_check
+├── evaluation/                        # báo cáo review độc lập và final-review
 ├── src/                               # code Python
 │   ├── profiling/                     #   profiling dữ liệu Olist (T01)
 │   ├── synthetic/                     #   generator dữ liệu giả lập (T04)
@@ -86,14 +83,13 @@ $PY src/analysis/run_analysis.py               # chạy các SQL phân tích, gh
 $PY src/dashboard/build_dashboard.py           # dựng deliverables/09-kpi/dashboard.html
 $PY -m pytest -q                               # kiểm generator, kiểm quy tắc, truy vết
 $PY scripts/trace_check.py --require-tests     # kỳ vọng TRACE_OK
-$PY scripts/check_task.py --all                # kỳ vọng ALL_CHECKS_PASSED
 ```
 
 Các script sinh tài liệu (`src/delivery/build_backlog.py`, `src/uat/*.py`, `src/design/build_wireframes.py`, `src/change/cr001_evidence.py`) chạy được sau khi có warehouse. `data/warehouse.duckdb` và `data/raw/` không nằm trong git.
 
 ## Status
 
-Task T00 đến T17 hoàn thành khi kiểm tra cuối (`check_task.py --all`) báo `ALL_CHECKS_PASSED`; T01 đến T17 đã qua review độc lập của ba-reviewer, điểm từng task ở [evaluation/final-review.md](evaluation/final-review.md). Tiến độ thực tế: `python scripts/progress.py` (nguồn sự thật là `tasks/progress.json`).
+Dự án hoàn thành cả 17 giai đoạn (T00 đến T17); T01 đến T17 đã qua review độc lập, điểm từng giai đoạn ở [evaluation/final-review.md](evaluation/final-review.md).
 
 ## Disclaimer
 

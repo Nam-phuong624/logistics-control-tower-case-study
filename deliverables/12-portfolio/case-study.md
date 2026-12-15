@@ -32,7 +32,7 @@ Phần vận hành (exception phát hiện muộn, ticket WISMO) chỉ có trong
 
 ## My Role
 
-Lead BA, một mình, từ khám phá đến change control. Tôi quyết định phạm vi và thứ tự làm việc, chọn kỹ thuật cho từng bước, viết và kiểm các tài liệu, và đưa mỗi sản phẩm qua một vòng review độc lập theo rubric (`evaluation/rubric.md`). Công việc được làm cùng một trợ lý AI (xem mục "Phần nào dùng AI" trong `interview-prep.md`, câu Q-20): AI hỗ trợ soạn thảo, sinh dữ liệu, viết script; tôi chịu trách nhiệm về lựa chọn, giả định và kết luận. **[CẦN TỰ VIẾT]** Người dùng repo nên thay phần này bằng mô tả trung thực về phần việc của chính mình.
+Lead BA, một mình, từ khám phá đến change control. Tôi quyết định phạm vi và thứ tự làm việc, chọn kỹ thuật cho từng bước, viết và kiểm các tài liệu, và đưa mỗi sản phẩm qua một vòng review độc lập theo một rubric. Công việc được làm cùng một trợ lý AI (xem mục "Phần nào dùng AI" trong `interview-prep.md`, câu Q-20): AI hỗ trợ soạn thảo, sinh dữ liệu, viết script; tôi chịu trách nhiệm về lựa chọn, giả định và kết luận. **[CẦN TỰ VIẾT]** Người dùng repo nên thay phần này bằng mô tả trung thực về phần việc của chính mình.
 
 ## Approach
 

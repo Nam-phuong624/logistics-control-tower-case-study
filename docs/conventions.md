@@ -2,7 +2,7 @@
 
 ## Language
 - Section headings: **English** (standard BA terms, checked by script).
-- Body text: **Vietnamese** (giữ thuật ngữ chuyên môn tiếng Anh). Đổi bằng `DOC_LANGUAGE` trong `config.env` (`vi` | `en`).
+- Body text: **Vietnamese** (giữ thuật ngữ chuyên môn tiếng Anh). Ngôn ngữ nội dung cấu hình được (`vi` | `en`).
 
 ## Document header (mọi file .md trong deliverables/)
 ```

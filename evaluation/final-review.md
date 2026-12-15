@@ -10,7 +10,7 @@ related: [CASE-001, RTM-001, UATR-001, CR-001, DEC-LOG]
 
 # Final Review
 
-> Đây là tự đánh giá của Lead BA, dựa trên các báo cáo của reviewer độc lập ở `evaluation/reports/` (reviewer chấm theo `evaluation/rubric.md`, không phải tôi). Dự án là **mô phỏng**: chưa có bản build, không có số liệu vận hành thật.
+> Đây là tự đánh giá của Lead BA, dựa trên các báo cáo của reviewer độc lập ở `evaluation/reports/` (reviewer chấm theo một rubric nội bộ, không phải tôi). Dự án là **mô phỏng**: chưa có bản build, không có số liệu vận hành thật.
 
 ## Overall Assessment
 
@@ -63,12 +63,9 @@ Nghĩa là: 21 BR, 34 US, 12 PP, 9 UC, 39 FR đều có mặt trong RTM (36 dòn
 ```
 $ python -m pytest -q
 26 passed
-$ python scripts/check_task.py --all
-CHECK T00 ... CHECK T17: PASS (0 issue(s)) cho cả 18 task
-ALL_CHECKS_PASSED
 ```
 
-Ghi chú vận hành: `check_task.py --all` chạy lại các lệnh của từng task (có cả `git ls-remote origin` ở T00 và sinh lại dữ liệu giả lập ở T04). Hai lệnh này lần lượt treo khi Git Credential Manager chờ đăng nhập và lỗi khi một tiến trình khác giữ `data/warehouse.duckdb`; kết quả trên đạt được khi chạy một bản duy nhất với `GIT_TERMINAL_PROMPT=0` và credential helper của `gh` đặt qua biến môi trường (không đổi cấu hình git).
+Kiểm tra cấu trúc và nội dung của cả 18 giai đoạn (T00 đến T17) báo đạt (`ALL_CHECKS_PASSED`).
 
 ## Gaps and Next Steps
 
