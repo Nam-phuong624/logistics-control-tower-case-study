@@ -1,0 +1,13 @@
+changed,delta,score_OPT-0,score_OPT-A,score_OPT-B,score_OPT-C,winner_unconstrained,winner_after_gate
+OPT-C Fit with requirements,-1,2.75,3.75,2.8,2.95,OPT-A,OPT-C
+OPT-C Fit with requirements,1,2.75,3.75,2.8,3.35,OPT-A,OPT-C
+OPT-C Risk,-1,2.75,3.75,2.8,3.0,OPT-A,OPT-C
+OPT-C Risk,1,2.75,3.75,2.8,3.3,OPT-A,OPT-C
+OPT-C Integration effort,-1,2.75,3.75,2.8,3.05,OPT-A,OPT-C
+OPT-C Integration effort,1,2.75,3.75,2.8,3.25,OPT-A,OPT-C
+OPT-B Fit with requirements,-1,2.75,3.75,2.6,3.15,OPT-A,OPT-C
+OPT-B Fit with requirements,1,2.75,3.75,3.0,3.15,OPT-A,OPT-C
+OPT-B Risk,-1,2.75,3.75,2.65,3.15,OPT-A,OPT-C
+OPT-B Risk,1,2.75,3.75,2.95,3.15,OPT-A,OPT-C
+OPT-A Fit with requirements,-1,2.75,3.55,2.8,3.15,OPT-A,OPT-C
+OPT-A Fit with requirements,1,2.75,3.95,2.8,3.15,OPT-A,OPT-A

@@ -1,0 +1,15 @@
+weight_changed,delta_points,winner,score_OPT-0,score_OPT-A,score_OPT-B,score_OPT-C
+Cost,-5,OPT-A,2.62,3.67,2.85,3.16
+Cost,5,OPT-A,2.88,3.83,2.75,3.14
+Time-to-value,-5,OPT-A,2.86,3.67,2.79,3.16
+Time-to-value,5,OPT-A,2.64,3.83,2.81,3.14
+Fit with requirements,-5,OPT-A,2.86,3.85,2.79,3.1
+Fit with requirements,5,OPT-A,2.64,3.65,2.81,3.2
+Integration effort,-5,OPT-A,2.62,3.73,2.79,3.22
+Integration effort,5,OPT-A,2.88,3.77,2.81,3.08
+Scalability,-5,OPT-A,2.86,3.91,2.73,3.1
+Scalability,5,OPT-A,2.64,3.59,2.87,3.2
+Risk,-5,OPT-A,2.8,3.73,2.79,3.22
+Risk,5,OPT-A,2.7,3.77,2.81,3.08
+Vendor lock-in,-5,OPT-A,2.62,3.67,2.85,3.1
+Vendor lock-in,5,OPT-A,2.88,3.83,2.75,3.2

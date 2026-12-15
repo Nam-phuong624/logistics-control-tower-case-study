@@ -1,7 +1,7 @@
 ---
 id: RCA-001
 title: Root Cause Analysis (As-Is)
-version: 1.3
+version: 1.4
 status: Draft
 author: Lead BA
 date: 2027-01-20
@@ -106,7 +106,7 @@ Impact và Effort chấm H/M/L (Impact: ảnh hưởng tới G-01..G-04; Effort:
 | ID | Root cause | Pain point | Impact | Effort | Ưu tiên | Kiểm chứng bằng dữ liệu | Trạng thái bằng chứng |
 |---|---|---|---|---|---|---|---|
 | RC-01 | Không có mô hình sự kiện chuẩn và một nơi duy nhất cho dòng thời gian của lô; không ai sở hữu | PP-01, PP-02, PP-03 | H | H | 2 | Chỉ kiểm nhất quán trên dữ liệu giả lập (Y-synth); cần dữ liệu thật của Atlas | Giả thuyết |
-| RC-02 | Không có quy tắc cờ rủi ro SLA dựa trên tiến độ so với ngày hứa (phát hiện sớm). **Cập nhật T07:** sáu quy tắc đơn giản chỉ dùng thông tin tại pickup không đạt G-03 (tốt nhất recall 15.55% ở precision 32.82%, hoặc recall 65.79% ở precision 14.32%; in-sample; src: `deliverables/04-analysis/results/11_early_warning_feasibility.csv`); giả thuyết chưa kiểm được trên Olist là cần tín hiệu trong vận chuyển, tức phụ thuộc RC-01 và RC-04 | PP-01, PP-10, PP-04 | H | H | 2 | Có thể: trên dữ liệu thật tính tỷ lệ đơn trễ có thể cờ ở mốc pickup dựa vào thời gian approved → pickup và bang (T07) | Giả thuyết, kiểm được |
+| RC-02 | Không có quy tắc cờ rủi ro SLA dựa trên tiến độ so với ngày hứa (phát hiện sớm). **Cập nhật T07:** sáu quy tắc đơn giản chỉ dùng thông tin tại pickup không đạt G-03 (precision cao nhất 32.82% ở R2 với recall 15.55%; recall cao nhất 65.79% ở R4 với precision 14.32%; in-sample; src: `deliverables/04-analysis/results/11_early_warning_feasibility.csv`); giả thuyết chưa kiểm được trên Olist là cần tín hiệu trong vận chuyển, tức phụ thuộc RC-01 và RC-04 | PP-01, PP-10, PP-04 | H | H | 2 | Có thể: trên dữ liệu thật tính tỷ lệ đơn trễ có thể cờ ở mốc pickup dựa vào thời gian approved → pickup và bang (T07) | Giả thuyết, kiểm được |
 | RC-03 | Hạn bàn giao của seller không được giám sát; không có cảnh báo first-mile | PP-06 | H | L | 1 | Có: 20.82% so với 5.38% (src: `signals/late_pct_by_seller_handover.csv`); T07 kiểm soát theo bang và loại hàng | Triệu chứng và tương quan thật; nguyên nhân chưa chứng minh (mắt xích Why 3 đến 5 là giả thuyết) |
 | RC-04 | Tích hợp carrier không đồng nhất (API, CSV, email, nhập tay) | PP-03, PP-08 | H | H | 3 | Chỉ Y-synth (MANUAL 10.35%); cần khảo sát carrier thật (OQ-03) | Giả thuyết |
 | RC-05 | Kế hoạch năng lực theo vùng và đỉnh tải yếu; không thấy năng lực carrier vùng xa | PP-04, PP-05, PP-09 | H | H | 3 | Một phần: đỉnh tải khớp ở 2017-11 nhưng không khớp ở 2018-02..03 (xem Fishbone); không có dữ liệu năng lực carrier | Triệu chứng thật một phần; cơ chế chưa chứng minh |
