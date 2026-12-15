@@ -1,0 +1,754 @@
+openapi: 3.0.3
+info:
+  title: Atlas Control Tower API (Phase 1) - SIMULATED
+  version: 1.1.0
+  description: |
+    Contract for the Control Tower Phase 1 (SRS-001, API-001). All data in the examples is SIMULATED.
+    Timestamps are ISO 8601 in UTC; date fields marked "local date" use America/Sao_Paulo (BRL-012).
+    Business rules are defined in business-rules.md (BRL-xxx) and are referenced, not redefined, here.
+servers:
+  - url: https://controltower.atlas.example/api/v1
+    description: Example server (not real)
+tags:
+  - name: Shipments
+  - name: Carrier events
+  - name: Exceptions
+  - name: Notifications
+  - name: Carriers
+  - name: KPI
+security:
+  - bearerAuth: []
+paths:
+  /shipments:
+    get:
+      tags: [Shipments]
+      summary: Search shipments
+      description: Finds shipments by order id, carrier tracking id (carrier_tracking_ref) or SLA status (FR-009, US-002). Customer personal data is returned only to roles that may view it (NFR-007).
+      operationId: listShipments
+      parameters:
+        - name: orderId
+          in: query
+          schema: { type: string }
+          example: e481f51cbdc54678b7cc49136f2d6af7
+        - name: trackingId
+          in: query
+          description: Carrier tracking reference (shipment.carrier_tracking_ref, D-049)
+          schema: { type: string }
+        - name: slaStatus
+          in: query
+          schema: { $ref: '#/components/schemas/SlaStatus' }
+        - name: carrierId
+          in: query
+          schema: { type: string }
+          example: C03
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        '200':
+          description: Page of shipments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ShipmentSummary' }
+                  page: { type: integer }
+                  total: { type: integer }
+              example:
+                items:
+                  - shipmentId: S0001234
+                    orderId: e481f51cbdc54678b7cc49136f2d6af7
+                    status: IN_TRANSIT
+                    slaStatus: AT_RISK
+                    carrierId: C03
+                    promisedDate: '2027-03-10'
+                page: 1
+                total: 1
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /shipments/{shipmentId}:
+    get:
+      tags: [Shipments]
+      summary: Get one shipment with current status and SLA status
+      description: Returns the current status, SLA status (BRL-002), expected date and open exceptions (FR-008, US-001, US-020). For multi-seller orders the order status is the worst item status (BRL-017).
+      operationId: getShipment
+      parameters:
+        - $ref: '#/components/parameters/ShipmentId'
+      responses:
+        '200':
+          description: Shipment
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Shipment' }
+              example:
+                shipmentId: S0001234
+                orderId: e481f51cbdc54678b7cc49136f2d6af7
+                sellerId: 3442f8959a84dea7ee197c632cb2df15
+                carrierId: C03
+                destState: PE
+                status: IN_TRANSIT
+                slaStatus: AT_RISK
+                slaReason: THRESHOLD
+                promisedDate: '2027-03-10'
+                handoverDeadline: '2027-02-24'
+                sellerLateFlag: false
+                dataQualityFlag: NONE
+                openExceptions: 1
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /shipments/{shipmentId}/events:
+    get:
+      tags: [Shipments]
+      summary: Get the timeline of a shipment
+      description: Events in chronological order with the source of each event (FR-008, US-001). Times are returned in UTC and with the local America/Sao_Paulo time.
+      operationId: listShipmentEvents
+      parameters:
+        - $ref: '#/components/parameters/ShipmentId'
+      responses:
+        '200':
+          description: Ordered events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shipmentId: { type: string }
+                  events:
+                    type: array
+                    items: { $ref: '#/components/schemas/TrackingEvent' }
+              example:
+                shipmentId: S0001234
+                events:
+                  - eventId: E-77880
+                    sequenceNo: 2
+                    eventType: HUB_IN
+                    eventAtUtc: '2027-03-02T14:05:00Z'
+                    eventAtLocal: '2027-03-02T11:05:00-03:00'
+                    hubId: H-SP
+                    source: CARRIER_API
+                    dataQualityFlag: NONE
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /carrier-events:
+    post:
+      tags: [Carrier events]
+      summary: Push a tracking event from a carrier
+      description: |
+        Authenticated endpoint for carriers with a push channel (FR-002, US-003). The shipment is found by (carrier of the API key, trackingRef = shipment.carrier_tracking_ref) (D-049). Events are mapped to the standard event type set (FR-005), checked for duplicates and ordering (FR-006) and appended to the timeline (FR-007).
+        Retry safety: the same Idempotency-Key with the same body returns 200 with duplicate true; a repeated event under a new key is ignored with 200 and duplicate true (MSG-15). Late or out-of-order events are accepted and flagged DQ_TIMESTAMP_ORDER. An event for a shipment that is not in the system yet is accepted with 202 and queued (UNMATCHED_SHIPMENT) and matched again hourly for 48 hours. Rate limit: 600 requests per minute per carrier key (assumption, D-051); above it the API returns 429 with Retry-After.
+      operationId: postCarrierEvent
+      security:
+        - carrierApiKey: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, maxLength: 64 }
+          example: c03-20270302-000812
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CarrierEventInput' }
+            example:
+              trackingRef: BR123456789C03
+              carrierCode: ENTRADA_HUB
+              eventAt: '2027-03-02T11:05:00-03:00'
+              hubCode: SP
+      responses:
+        '200':
+          description: Duplicate event ignored (same key and body, or an identical event already stored)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  eventId: { type: string }
+                  duplicate: { type: boolean }
+              example: { eventId: E-77881, duplicate: true }
+        '202':
+          description: Event accepted; may be flagged or queued
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  eventId: { type: string, nullable: true }
+                  flag: { type: string, enum: [NONE, DQ_TIMESTAMP_ORDER] }
+                  queued: { type: boolean, description: true when the event waits in event_queue }
+                  queueReason: { type: string, nullable: true, enum: [UNMAPPED_CODE, UNMATCHED_SHIPMENT, null] }
+              example: { eventId: null, flag: NONE, queued: true, queueReason: UNMATCHED_SHIPMENT }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: The Idempotency-Key was already used with a different body
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: DUPLICATE_EVENT, message: The key was already used with a different payload }
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /exceptions:
+    get:
+      tags: [Exceptions]
+      summary: List exceptions ranked by priority
+      description: Open exceptions ranked by priority then nearest due time (FR-016, US-014).
+      operationId: listExceptions
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/ExceptionStatus' }
+        - name: priority
+          in: query
+          schema: { $ref: '#/components/schemas/Priority' }
+        - name: hubId
+          in: query
+          schema: { type: string }
+        - name: carrierId
+          in: query
+          schema: { type: string }
+        - name: ownerId
+          in: query
+          schema: { type: string }
+        - name: unassigned
+          in: query
+          schema: { type: boolean }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        '200':
+          description: Ranked exceptions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Exception' }
+                  page: { type: integer }
+                  total: { type: integer }
+              example:
+                page: 1
+                total: 1
+                items:
+                  - exceptionId: X-004512
+                    shipmentId: S0001234
+                    exceptionType: NO_SCAN
+                    priority: P2
+                    status: OPEN
+                    ownerId: null
+                    dueAt: '2027-03-04T09:00:00Z'
+                    escalationLevel: 0
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /exceptions/{exceptionId}:
+    patch:
+      tags: [Exceptions]
+      summary: Act on an exception
+      description: Assign, contact carrier, schedule reattempt, propose or decide reroute, decide return, resolve, close (FR-017 to FR-020, US-015, US-018, US-019). Allowed transitions follow SM-001 (ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED); an action that is not allowed in the current state returns 409. A third delivery attempt is refused without approval (BRL-004). Reroute approval needs the Head of Transportation role (BRL-007).
+      operationId: patchException
+      parameters:
+        - $ref: '#/components/parameters/ExceptionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExceptionActionInput' }
+            examples:
+              assign:
+                value: { action: ASSIGN }
+              reattempt:
+                value: { action: SCHEDULE_REATTEMPT, scheduledAt: '2027-03-05T13:00:00Z', note: Carrier confirmed second attempt }
+              propose_reroute:
+                value: { action: PROPOSE_REROUTE, proposedCarrierId: C02, note: C04 cannot serve this zone }
+              resolve:
+                value: { action: RESOLVE, resolution: REATTEMPT, note: Delivered on second attempt }
+              close:
+                value: { action: CLOSE, note: Confirmed delivered }
+      responses:
+        '200':
+          description: Updated exception
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Exception' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Action not allowed in the current state or limit reached (for example third attempt without approval)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: ATTEMPT_LIMIT_REACHED, message: Two delivery attempts already failed; a return decision or approval is required }
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: List proactive notifications
+      description: Notifications with status, including those awaiting approval during the pilot period (FR-021 to FR-024, US-021 to US-024).
+      operationId: listNotifications
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/NotificationStatus' }
+        - name: shipmentId
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Notification' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /notifications/{notificationId}:
+    patch:
+      tags: [Notifications]
+      summary: Approve or reject a level 1 notification
+      description: Used by Customer Service during the pilot (FR-022). Approval does not bypass the legal gate (BRL-019).
+      operationId: patchNotification
+      parameters:
+        - name: notificationId
+          in: path
+          required: true
+          schema: { type: string }
+          example: N-2001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [APPROVE, REJECT] }
+                reason: { type: string, description: Required when action is REJECT }
+            example: { action: REJECT, reason: Customer already contacted by phone }
+      responses:
+        '200':
+          description: Updated notification
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notification' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Notification is not awaiting approval
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /carriers/{carrierId}/scorecard:
+    get:
+      tags: [Carriers]
+      summary: Get the scorecard of a carrier
+      description: Delivery performance by destination state with the number of shipments; cells under 30 shipments are marked insufficient (FR-025, BRL-014, US-025). A carrier user can only read its own scorecard (NFR-007).
+      operationId: getCarrierScorecard
+      parameters:
+        - name: carrierId
+          in: path
+          required: true
+          schema: { type: string }
+          example: C03
+        - name: periodStart
+          in: query
+          required: true
+          schema: { type: string, format: date }
+          example: '2027-03-01'
+        - name: periodEnd
+          in: query
+          required: true
+          schema: { type: string, format: date }
+          example: '2027-03-31'
+      responses:
+        '200':
+          description: Scorecard
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Scorecard' }
+              example:
+                carrierId: C03
+                periodStart: '2027-03-01'
+                periodEnd: '2027-03-31'
+                cells:
+                  - destState: PE
+                    shipments: 42
+                    lateShipments: 4
+                    otdPct: 90.48
+                    latePct: 9.52
+                    sampleSufficient: true
+                  - destState: AL
+                    shipments: 12
+                    lateShipments: null
+                    otdPct: null
+                    latePct: null
+                    sampleSufficient: false
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /kpi/late-rate:
+    get:
+      tags: [KPI]
+      summary: Late rate by month against the ceiling
+      description: Late rate per month computed with BRL-001 and compared with the 8.0% ceiling (FR-013, FR-029, US-009). cohort=delivery_month is the in-month early indicator; cohort=purchase_month is the G-01 KPI (D-045). Months with fewer than 300 delivered orders carry a small-sample flag.
+      operationId: getLateRate
+      parameters:
+        - name: cohort
+          in: query
+          required: true
+          schema: { type: string, enum: [delivery_month, purchase_month] }
+          example: delivery_month
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, example: '2027-01' }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, example: '2027-03' }
+      responses:
+        '200':
+          description: Monthly late rates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ceilingPct: { type: number }
+                  months:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        month: { type: string }
+                        deliveredOrders: { type: integer }
+                        lateOrders: { type: integer }
+                        latePct: { type: number }
+                        overCeiling: { type: boolean }
+                        smallSample: { type: boolean }
+              example:
+                ceilingPct: 8.0
+                months:
+                  - { month: '2027-03', deliveredOrders: 1000, lateOrders: 90, latePct: 9.0, overCeiling: true, smallSample: false }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /kpi/lanes:
+    get:
+      tags: [KPI]
+      summary: Late rate and late order count by destination state
+      description: Both rate and count, with spike and non-spike months separated (FR-028, US-029).
+      operationId: getLaneKpi
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string }
+          example: '2027-01'
+        - name: to
+          in: query
+          required: true
+          schema: { type: string }
+          example: '2027-03'
+      responses:
+        '200':
+          description: Lane KPIs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lanes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        destState: { type: string }
+                        deliveredOrders: { type: integer }
+                        lateOrders: { type: integer }
+                        latePct: { type: number }
+                        latePctSpike: { type: number, nullable: true }
+                        latePctNonSpike: { type: number, nullable: true }
+                        sampleSufficient: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /ceiling-alerts:
+    get:
+      tags: [KPI]
+      summary: List ceiling alerts
+      description: Alerts raised when the month-to-date late rate passes 8.0% (FR-013, US-010).
+      operationId: listCeilingAlerts
+      responses:
+        '200':
+          description: Alerts with their playbook decision, if any
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/CeilingAlert' }
+              example:
+                items:
+                  - alertId: CA-0007
+                    cohort: DELIVERY_MONTH
+                    month: '2027-11'
+                    deliveredOrders: 1000
+                    latePct: 9.0
+                    raisedAt: '2027-11-18T11:30:00Z'
+                    decision: null
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /ceiling-alerts/{alertId}/decision:
+    post:
+      tags: [KPI]
+      summary: Record the playbook decision for an alert
+      description: Used by the Head of Transportation (FR-014, US-010, US-013). Reason is required and the decision is audit logged.
+      operationId: postPlaybookDecision
+      parameters:
+        - name: alertId
+          in: path
+          required: true
+          schema: { type: string }
+          example: CA-0007
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, reason]
+              properties:
+                action: { type: string, enum: [REROUTE_WITHIN_REGION, ADD_STAFFING, EARLY_NOTIFY, MONITOR_ONLY] }
+                reason: { type: string }
+            example: { action: REROUTE_WITHIN_REGION, reason: Northeast volume spike }
+      responses:
+        '201':
+          description: Decision recorded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CeilingAlert' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: A decision was already recorded for this alert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: User session token; the role claim drives access (NFR-007).
+    carrierApiKey:
+      type: apiKey
+      in: header
+      name: X-Carrier-Key
+      description: Key issued per carrier for the event push channel.
+  parameters:
+    ShipmentId:
+      name: shipmentId
+      in: path
+      required: true
+      schema: { type: string }
+      example: S0001234
+    ExceptionId:
+      name: exceptionId
+      in: path
+      required: true
+      schema: { type: string }
+      example: X-004512
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: INVALID_REQUEST, message: Field eventAt is required }
+    Unauthorized:
+      description: Missing or invalid credentials
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: UNAUTHORIZED, message: Authentication required }
+    Forbidden:
+      description: The role is not allowed to perform this action or see this data
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: FORBIDDEN, message: Role cannot access this resource }
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: NOT_FOUND, message: No shipment matches the given id }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    SlaStatus:
+      type: string
+      enum: [ON_TRACK, AT_RISK, LATE]
+    ShipmentStatus:
+      type: string
+      enum: [AWAITING_PICKUP, IN_TRANSIT, DELIVERED, RETURNED, LOST]
+    EventType:
+      type: string
+      enum: [PICKED_UP, HUB_IN, HUB_OUT, LINEHAUL_DEPART, ARRIVED_DEST_HUB, OUT_FOR_DELIVERY, DELIVERY_ATTEMPT_FAILED, DELIVERED, RETURNED_TO_SENDER, LOST]
+    TimelineEventType:
+      description: Standard event types plus CARRIER_CHANGED, an internal event written when a reroute is approved (D-047)
+      type: string
+      enum: [PICKED_UP, HUB_IN, HUB_OUT, LINEHAUL_DEPART, ARRIVED_DEST_HUB, OUT_FOR_DELIVERY, DELIVERY_ATTEMPT_FAILED, DELIVERED, RETURNED_TO_SENDER, LOST, CARRIER_CHANGED]
+    Priority:
+      type: string
+      enum: [P1, P2, P3]
+    ExceptionStatus:
+      type: string
+      enum: [OPEN, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED]
+    NotificationStatus:
+      type: string
+      enum: [PENDING_APPROVAL, SCHEDULED, SENT, BLOCKED, REJECTED, CANCELLED]
+    ShipmentSummary:
+      type: object
+      properties:
+        shipmentId: { type: string }
+        orderId: { type: string }
+        status: { $ref: '#/components/schemas/ShipmentStatus' }
+        slaStatus: { $ref: '#/components/schemas/SlaStatus' }
+        carrierId: { type: string }
+        promisedDate: { type: string, format: date, description: local date }
+    Shipment:
+      allOf:
+        - $ref: '#/components/schemas/ShipmentSummary'
+        - type: object
+          properties:
+            sellerId: { type: string }
+            destState: { type: string }
+            slaReason: { type: string, enum: [THRESHOLD, OPEN_EXCEPTION, PAST_PROMISE, NONE], description: The seller late flag (BRL-010) is the separate field sellerLateFlag and never causes AT_RISK }
+            handoverDeadline: { type: string, format: date, nullable: true }
+            sellerLateFlag: { type: boolean }
+            dataQualityFlag: { type: string, enum: [NONE, DQ_TIMESTAMP_ORDER, DQ_PICKUP_BEFORE_APPROVED] }
+            openExceptions: { type: integer }
+    TrackingEvent:
+      type: object
+      properties:
+        eventId: { type: string }
+        sequenceNo: { type: integer }
+        eventType: { $ref: '#/components/schemas/TimelineEventType' }
+        eventAtUtc: { type: string, format: date-time }
+        eventAtLocal: { type: string, format: date-time }
+        hubId: { type: string, nullable: true }
+        source: { type: string, enum: [CARRIER_API, CARRIER_FILE, HUB_SCAN, MANUAL] }
+        dataQualityFlag: { type: string, enum: [NONE, DQ_TIMESTAMP_ORDER] }
+    CarrierEventInput:
+      type: object
+      required: [trackingRef, carrierCode, eventAt]
+      properties:
+        trackingRef: { type: string, description: Carrier tracking reference }
+        carrierCode: { type: string, description: Carrier status code, mapped by the system }
+        eventAt: { type: string, format: date-time }
+        hubCode: { type: string, nullable: true }
+        note: { type: string, nullable: true }
+    Exception:
+      type: object
+      properties:
+        exceptionId: { type: string }
+        shipmentId: { type: string }
+        exceptionType: { type: string, enum: [ADDRESS_ISSUE, CUSTOMER_ABSENT, DAMAGED, MISROUTED, CAPACITY_DELAY, WEATHER, LOST, NO_SCAN] }
+        priority: { $ref: '#/components/schemas/Priority' }
+        status: { $ref: '#/components/schemas/ExceptionStatus' }
+        ownerId: { type: string, nullable: true }
+        dueAt: { type: string, format: date-time }
+        escalationLevel: { type: integer, enum: [0, 1, 2] }
+        resolution: { type: string, nullable: true, enum: [REATTEMPT, REROUTE, RETURN, CLAIM, NONE, null] }
+    ExceptionActionInput:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [ASSIGN, CONTACT_CARRIER, PROPOSE_REROUTE, APPROVE_REROUTE, REJECT_REROUTE, SCHEDULE_REATTEMPT, DECIDE_RETURN, RESOLVE, CLOSE]
+        scheduledAt: { type: string, format: date-time }
+        proposedCarrierId: { type: string, description: Required for PROPOSE_REROUTE; must be a carrier that serves the destination state }
+        resolution: { type: string, enum: [REATTEMPT, REROUTE, RETURN, CLAIM, NONE] }
+        note: { type: string, description: Required for rejection and for closing without resolution }
+    Notification:
+      type: object
+      properties:
+        notificationId: { type: string }
+        shipmentId: { type: string }
+        level: { type: integer, enum: [1, 2] }
+        status: { $ref: '#/components/schemas/NotificationStatus' }
+        channel: { type: string, nullable: true }
+        scheduledAt: { type: string, format: date-time, nullable: true }
+        sentAt: { type: string, format: date-time, nullable: true }
+        blockReason: { type: string, nullable: true }
+    CeilingAlert:
+      type: object
+      properties:
+        alertId: { type: string }
+        cohort: { type: string, enum: [DELIVERY_MONTH, PURCHASE_MONTH] }
+        month: { type: string }
+        deliveredOrders: { type: integer }
+        latePct: { type: number }
+        raisedAt: { type: string, format: date-time }
+        decision:
+          type: object
+          nullable: true
+          properties:
+            action: { type: string }
+            reason: { type: string }
+            decidedBy: { type: string }
+            decidedAt: { type: string, format: date-time }
+    Scorecard:
+      type: object
+      properties:
+        carrierId: { type: string }
+        periodStart: { type: string, format: date }
+        periodEnd: { type: string, format: date }
+        cells:
+          type: array
+          items:
+            type: object
+            properties:
+              destState: { type: string }
+              shipments: { type: integer, description: Delivered shipments of the carrier in the destination state and period }
+              lateShipments: { type: integer, nullable: true }
+              otdPct: { type: number, nullable: true, description: (shipments - lateShipments) / shipments * 100 with late as BRL-001 }
+              latePct: { type: number, nullable: true }
+              sampleSufficient: { type: boolean, description: false when fewer than 30 shipments }
