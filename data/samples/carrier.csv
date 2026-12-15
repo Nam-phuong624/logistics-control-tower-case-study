@@ -1,0 +1,6 @@
+carrier_id,carrier_name,coverage_states,selection_weight,quality_factor,price_index
+C01,Alvorada Express,"SP,RJ,MG,ES",1.0,1.0,1.0
+C02,Cruzeiro Log,"SP,PR,SC,RS",1.0,0.8,0.95
+C03,Boreal Entregas,"AC,AL,AM,AP,BA,CE,DF,ES,GO,MA,MG,MS,MT,PA,PB,PE,PI,PR,RJ,RN,RO,RR,RS,SC,SE,SP,TO",0.15,1.3,1.05
+C04,Delta Norte,"AL,BA,CE,MA,PB,PE,PI,RN,SE,AC,AP,AM,PA,RO,RR,TO",1.0,1.8,1.1
+C05,Estrela Central,"RJ,MG,ES,GO,DF,MT,MS",1.0,1.1,0.98

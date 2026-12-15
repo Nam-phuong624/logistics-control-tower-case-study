@@ -1,0 +1,25 @@
+metric,value,note
+shipments,98993.0,
+status.DELIVERED,97810.0,
+status.IN_TRANSIT,1.0,
+status.LOST,1107.0,
+status.RETURNED,75.0,
+dq_flag.DQ_NO_GEO,485.0,
+dq_flag.DQ_PICKUP_BEFORE_APPROVED,1398.0,
+dq_flag.DQ_TIMESTAMP_ORDER,42.0,
+dq_flag.NONE,97068.0,
+late_pct_synthetic_delivered,6.69,
+late_pct_public_orders_day_level,6.77,D-006; shipment scope differs slightly (per order x seller)
+return_rate_review_le2_pct,9.68,
+return_rate_review_gt2_pct,1.53,
+CT-06_return_rate_ratio,6.32,
+CT-09_C04_share_late,0.9096,
+CT-09_C04_share_ontime,0.8313,
+CT-09_ratio,1.094,target > 1.05
+detection_lag_median_h_all,18.07,"7,381 rows incl. LOST"
+detection_lag_median_h_excl_lost,16.88,CT-08 definition (D-028)
+failed_attempt_events,2801.0,
+shipments_T_zero_pickup_eq_delivery,10.0,tie allowed in VR-04
+exception_rate_late_pct,38.15,
+exception_rate_ontime_pct,3.24,
+unmatched_cost_rows_without_freight,338.0,excluded from CT-01

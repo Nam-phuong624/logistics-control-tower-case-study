@@ -1,0 +1,10 @@
+id,compared_with,metric,target,actual,pass
+CT-01,REAL freight,"median total_cost / freight_charged (DELIVERED, freight > 0)","[0.70, 1.00]",0.85,True
+CT-02,SIMULATED,exception rate late / on-time,>= 3.0,11.76,True
+CT-03,SIMULATED,"WISMO rate, late orders",0.40 +/- 0.03,0.3897,True
+CT-04,SIMULATED,"WISMO rate, on-time orders",0.03 +/- 0.01,0.0304,True
+CT-05,SIMULATED,smallest carrier share of shipments (%),>= 5,7.6,True
+CT-06,REAL review,return rate review<=2 / review>2,>= 3.0,6.32,True
+CT-07,REAL timestamps,is_late mismatches vs D-006 (DELIVERED),0,0.0,True
+CT-08,SIMULATED,median detection_lag_hours (LOST excluded),"[12, 24]",16.88,True
+CT-09,SIMULATED,C04 share late / on-time in C04 coverage,> 1.05,1.094,True

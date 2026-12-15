@@ -1,0 +1,11 @@
+table,rows
+hub,6
+carrier,5
+carrier_service,30
+lane_rate,2320
+shipment,98993
+shipment_event,620683
+delivery_exception,7381
+support_ticket,9490
+return_request,2479
+shipment_cost,98993
